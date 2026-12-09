@@ -32,6 +32,17 @@ Then ask for a landing page for your SaaS product, or run the skill by name: `/s
 Needs Node 18+ and Python 3.9+; the browser checks use Chrome when it is installed, otherwise
 `npx playwright install chromium`.
 
+## What it runs and fetches
+
+- **Reads and writes** only the site folder it builds (by default a new folder in your project).
+- **Runs locally:** `npm install` and `npm run build` for the Astro site (packages from the npm
+  registry, versions in the site's `package.json`), `python3 scripts/lint.py` and
+  `node scripts/render_check.mjs`. The render check serves the built site on `127.0.0.1` and opens
+  it in Chrome or Playwright's Chromium to take screenshots; nothing leaves your machine.
+- **Network:** npm packages at install time, and Google Fonts if the chosen style uses them
+  (the generated page links to fonts.googleapis.com). The plugin sends no data anywhere,
+  has no telemetry and needs no API keys.
+
 ## Layout
 
 ```
