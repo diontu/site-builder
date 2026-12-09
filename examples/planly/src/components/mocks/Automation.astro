@@ -1,0 +1,12 @@
+---
+import MockZoom from '../mock/MockZoom.astro';
+---
+<MockZoom label="An automation rule: when a task moves to Done in Website refresh, move the next task to In progress and notify its assignee. It has just run for the 215th time." data-play data-steps="800,800,800,900">
+  <div class="pl-rule">
+    <div class="pl-rule__head"><strong>Hand off when done</strong><span class="mock-chip pl-chip--on">On</span></div>
+    <div class="pl-rule__step"><span class="pl-rule__k">When</span><span class="pl-pill" data-on="1">a task moves to <b>Done</b></span><span class="pl-pill" data-on="1">in <b>Website refresh</b></span></div>
+    <div class="pl-rule__step"><span class="pl-rule__k">Then</span><span class="pl-pill" data-on="2">move the next task to <b>In progress</b></span></div>
+    <div class="pl-rule__step"><span class="pl-rule__k">And</span><span class="pl-pill" data-on="3">notify its assignee</span></div>
+    <div class="pl-rule__foot mock-swap"><span data-until="4">Ran 214 times · last run 9 min ago</span><span data-at="4" data-fx="drop">Ran 215 times · just now</span></div>
+  </div>
+</MockZoom>

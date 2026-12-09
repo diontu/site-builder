@@ -1,0 +1,28 @@
+---
+interface Link { label: string; href: string }
+interface Props { brand: string; blurb: string; groups: { title: string; links: Link[] }[]; contact: { email: string; phone?: string; address?: string }; legal: Link[]; note?: string }
+const { brand, blurb, groups, contact, legal, note } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="footer" data-pattern="footer" data-pillar="orient">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <strong style="font-size:var(--text-lg)">{brand}</strong>
+        <p>{blurb}</p>
+        <div class="footer__contact">
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>
+          {contact.phone && <a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>{contact.phone}</a>}
+          {contact.address && <span style="color:var(--color-inverse-muted)">{contact.address}</span>}
+        </div>
+      </div>
+      <div class="footer__cols">
+        {groups.map((g) => <nav aria-label={g.title}><h2>{g.title}</h2><ul>{g.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul></nav>)}
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© {year} {brand}{note && <> · {note}</>}</span>
+      <ul class="footer__legal">{legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </div>
+  </div>
+</footer>

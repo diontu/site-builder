@@ -1,0 +1,7 @@
+node_modules
+dist/
+.astro/
+.site-builder/
+__pycache__/
+.DS_Store
+!tests/fixtures/*/dist/

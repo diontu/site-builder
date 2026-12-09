@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/patterns/Nav.astro';
+import Hero from '../components/patterns/Hero.astro';
+import LogoBar from '../components/patterns/LogoBar.astro';
+import StatStrip from '../components/patterns/StatStrip.astro';
+import FeatureGrid from '../components/patterns/FeatureGrid.astro';
+import FeatureRows from '../components/patterns/FeatureRows.astro';
+import PartnerQuotes from '../components/patterns/PartnerQuotes.astro';
+import Pricing from '../components/patterns/Pricing.astro';
+import GuaranteeLine from '../components/patterns/GuaranteeLine.astro';
+import Faq from '../components/patterns/Faq.astro';
+import FinalCta from '../components/patterns/FinalCta.astro';
+import CtaQuote from '../components/patterns/CtaQuote.astro';
+import ScrollStory from '../components/patterns/ScrollStory.astro';
+import Footer from '../components/patterns/Footer.astro';
+import HeroBoard from '../components/mocks/HeroBoard.astro';
+import Timeline from '../components/mocks/Timeline.astro';
+import Micro from '../components/mocks/Micro.astro';
+import Automation from '../components/mocks/Automation.astro';
+import Reminders from '../components/mocks/Reminders.astro';
+import Workload from '../components/mocks/Workload.astro';
+
+const cta = { label: 'Start 14-day free trial', href: '#pricing' };
+const reassure = 'No credit card needed. Cancel any time.';
+const logos = [
+  ['Harbor & Pine', 'harbor-pine'], ['Fieldnote', 'fieldnote'], ['Kiln Coffee Co.', 'kiln-coffee'], ['Brightside Dental', 'brightside-dental'],
+  ['Oakline Builders', 'oakline-builders'], ['Tidewater Books', 'tidewater-books'], ['Northbeam', 'northbeam'], ['Copperleaf Events', 'copperleaf'],
+  ['Lumen & Lark', 'lumen-lark'], ['Ridgeway Physio', 'ridgeway'], ['Saltbox', 'saltbox'], ['Meridian Print', 'meridian'],
+].map(([name, slug]) => ({ name, src: `/logos/${slug}.svg` }));
+const mark = '<span class="pl-mark" aria-hidden="true">◆</span>';
+---
+<Base
+  title="Planly: project planner for small teams"
+  description="Plan projects on a board or timeline, let rules move the routine work along, and see who is overloaded before deadlines slip. For teams of 3 to 30."
+  fonts="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap"
+>
+  <Nav slot="header" brand="Planly" mark={mark}
+    links={[{ label: 'Plan', href: '#plan' }, { label: 'Automations', href: '#automations' }, { label: 'Customers', href: '#customers' }, { label: 'Pricing', href: '#pricing' }, { label: 'FAQ', href: '#faq' }]}
+    signIn={{ label: 'Sign in', href: '/login' }} cta={cta} />
+
+  <Hero layout="centered"
+    headline="Project planning for small teams"
+    sub="Planly keeps every project on one board, moves routine handoffs along with simple rules, and shows who is overloaded before a deadline slips. Built for teams of 3 to 30."
+    cta={cta} secondary={{ label: 'See pricing', href: '#pricing' }} reassure={reassure}>
+    <CtaQuote slot="trust" quote="We dropped three spreadsheets and a group chat in the first week. Handoffs just happen now." name="Dana Okafor" role="Studio lead" company="Fieldnote" />
+    <HeroBoard slot="mock" />
+  </Hero>
+
+  <LogoBar label="Used every day by teams at" logos={logos} />
+
+
+  <FeatureGrid id="plan" kicker="Plan the work" heading="See the whole project, not just this week" sub="Start from a template, lay the work out on a board or a timeline, and link the tasks that depend on each other." cta={cta} reassure={reassure}
+    items={[
+      { title: 'Board and timeline views', text: 'Switch the same project between a board for daily work and an eight-week timeline for planning.', size: 'lg' },
+      { title: 'Project templates', text: 'Start client onboarding or a site launch with every task already in place.' },
+      { title: 'Recurring tasks', text: 'Weekly reports and monthly invoices come back on their own.' },
+      { title: 'Dependencies', text: 'A task stays blocked until the one before it is done, and its dates move with it.' },
+    ]}>
+    <Timeline slot="card-1" />
+    <Micro slot="card-2" kind="templates" />
+    <Micro slot="card-3" kind="recurring" />
+    <Micro slot="card-4" kind="dependency" />
+  </FeatureGrid>
+
+  <FeatureRows id="automations" emphasis moment cta={cta} reassure={reassure} kicker="Keep it moving" heading="Routine handoffs happen without anyone chasing them"
+    rows={[
+      { label: 'Automations', title: 'Rules move work to the next person', text: 'When a task is done, Planly can start the next one, assign it and tell the right person. Set a rule once in plain words; no scripting.', bullets: ['Triggers on status, due date or assignee', 'Runs inside one project or across all of them'] },
+      { label: 'Reminders', title: 'Nudges before a date slips, not after', text: 'Planly reminds the assignee the day before a task is due and flags anything that has waited on someone for three days.' },
+      { label: 'Workload', title: 'Spot who is overloaded this week', text: 'See booked hours per person against their week. Drag a task to someone with room before it turns into a late night.' },
+    ]}>
+    <Automation slot="row-1" />
+    <Reminders slot="row-2" />
+    <Workload slot="row-3" />
+  </FeatureRows>
+
+  <StatStrip heading="Measured across 412 customer teams"
+    stats={[{ value: '3.5 h', label: 'saved per person each week (median)' }, { value: '41%', label: 'fewer overdue tasks after 60 days' }, { value: '2,300', label: 'teams plan in Planly' }]}
+    note="Source: Planly customer survey of 412 teams, October 2026." />
+
+  <ScrollStory id="sync" cta={cta} reassure={reassure} kicker="Stay in sync" heading="Talk about the work where the work is"
+    steps={[
+      { title: 'Ask on the task itself', text: 'Mention someone and they get one notification with the task attached, not a thread to dig through.' },
+      { title: 'One email on Monday', text: 'Each person gets one digest with what is due this week and what is overdue.' },
+      { title: 'Tick it off from your phone', text: 'Finish tasks and answer comments on iOS and Android.' },
+    ]}>
+    <Micro slot="step-1" kind="comments" />
+    <Micro slot="step-2" kind="digest" />
+    <Micro slot="step-3" kind="mobile" />
+  </ScrollStory>
+
+  <PartnerQuotes id="customers" kicker="Customers" heading="What changed for teams that switched" tone="sunken" cta={cta} reassure={reassure}
+    quotes={[
+      { quote: 'I was sure the team would never leave our spreadsheet. Two weeks in, the timeline view had replaced it, and our Monday meeting got 20 minutes shorter.', name: 'Marcus Lee', role: 'Operations manager', company: 'Oakline Builders' },
+      { quote: 'We dropped three spreadsheets and a group chat in the first week. The rule that hands work to the next person means nothing sits in “done” waiting.', name: 'Dana Okafor', role: 'Studio lead', company: 'Fieldnote' },
+      { quote: 'The workload view showed that one person was carrying half our recall reminders. We spread them out and stopped missing them.', name: 'Priya Raman', role: 'Practice manager', company: 'Brightside Dental' },
+      { quote: 'Recurring tasks run our wholesale orders now. I used to keep them in my head.', name: 'Sam Ortiz', role: 'Founder', company: 'Kiln Coffee Co.' },
+    ]} />
+
+  <Pricing id="pricing" kicker="Pricing" heading="Pay per person, try any plan free for 14 days" sub="Every plan includes boards, timelines, templates and the phone app. Pay yearly and get two months free."
+    plans={[
+      { name: 'Starter', for: 'For teams getting off spreadsheets', monthly: '$6', annual: '$5', annualBilled: '$60 per person, billed yearly', period: 'per person / month', features: ['Unlimited projects', 'Board and timeline views', 'Comments and mentions', '20 automation runs a month'], cta: { label: 'Try Starter free', href: '/signup?plan=starter', kind: 'secondary' } },
+      { name: 'Team', for: 'For teams of 5 to 30 running client work', monthly: '$10', annual: '$8.33', annualBilled: '$100 per person, billed yearly', period: 'per person / month', plus: 'Everything in Starter, plus:', features: ['Unlimited automations', 'Workload view', 'Dependencies and recurring tasks', 'Monday digest'], cta, recommended: 'Most teams choose this' },
+      { name: 'Business', for: 'For teams that need admin control', monthly: '$16', annual: '$13.33', annualBilled: '$160 per person, billed yearly', period: 'per person / month', plus: 'Everything in Team, plus:', features: ['Single sign-on (SAML)', 'Guest access for clients', 'Admin roles and audit log', 'Priority support'], cta: { label: 'Try Business free', href: '/signup?plan=business', kind: 'secondary' } },
+    ]}>
+    <GuaranteeLine text="14 days free on any plan, no credit card. Cancel from Settings at any time; yearly plans are refunded pro rata." href="/terms" linkLabel="Billing terms" />
+  </Pricing>
+
+  <Faq id="faq" heading="Questions teams ask before switching"
+    items={[
+      { q: 'Can we bring our projects in from a spreadsheet or another tool?', a: ['Yes. Import a CSV, or connect Trello or Asana and Planly copies projects, tasks, dates and assignees. Comments and attachments come across from Trello and Asana only.'] },
+      { q: 'What happens when the 14-day trial ends?', a: ['Planly asks you to pick a plan. If you don’t, the workspace turns read-only; nothing is deleted for 90 days.'] },
+      { q: 'Do clients need a paid seat to see a project?', a: ['No. On Business, guests can view and comment on the projects you share with them for free. On Starter and Team, share a read-only link.'] },
+      { q: 'How do automation runs count on Starter?', a: ['Each time a rule does something it counts as one run. Starter includes 20 a month; Team and Business are unlimited.'] },
+      { q: 'Where is our data stored?', a: ['In the EU (Frankfurt) or the US (Oregon), chosen when you create the workspace. Data is encrypted in transit and at rest.'] },
+    ]} />
+
+  <FinalCta headline="Put your next project on one board this week" text="Most teams move their first project in under an hour." cta={cta} reassure={reassure}>
+    <CtaQuote slot="trust" quote="Recurring tasks run our wholesale orders now. I used to keep them in my head." name="Sam Ortiz" role="Founder" company="Kiln Coffee Co." />
+  </FinalCta>
+
+  <Footer slot="footer" brand="Planly" blurb="A project planner for small teams. Planly is a fictional company from Design December: an example page built with the site-builder skill (product-led · warm · showcase)."
+    groups={[
+      { title: 'Product', links: [{ label: 'Plan', href: '#plan' }, { label: 'Automations', href: '#automations' }, { label: 'Stay in sync', href: '#sync' }, { label: 'Pricing', href: '#pricing' }] },
+      { title: 'Company', links: [{ label: 'About', href: '/about' }, { label: 'Customers', href: '#customers' }, { label: 'Security', href: '/security' }] },
+      { title: 'Help', links: [{ label: 'FAQ', href: '#faq' }, { label: 'Help center', href: '/help' }, { label: 'Status', href: '/status' }] },
+    ]}
+    contact={{ email: 'hello@planly.app' }}
+    legal={[{ label: 'Privacy', href: '/privacy' }, { label: 'Terms', href: '/terms' }]} />
+</Base>

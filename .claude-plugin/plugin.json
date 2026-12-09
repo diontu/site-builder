@@ -1,0 +1,20 @@
+{
+  "name": "site-builder",
+  "version": "0.1.0",
+  "description": "Builds conversion-focused SaaS landing pages from a research-backed pattern library. Every section has a job (Explain, Trust, Act or Orient), product visuals are HTML mocks, nothing is invented, and a linter checks pillars, CTAs, trust before every ask and AI tells.",
+  "author": {
+    "name": "diontu"
+  },
+  "license": "MIT",
+  "keywords": [
+    "website",
+    "landing-page",
+    "saas",
+    "conversion",
+    "astro",
+    "patterns",
+    "agent-skills"
+  ],
+  "homepage": "https://github.com/diontu/site-builder",
+  "repository": "https://github.com/diontu/site-builder"
+}

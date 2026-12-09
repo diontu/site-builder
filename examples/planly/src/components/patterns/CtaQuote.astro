@@ -1,0 +1,12 @@
+---
+interface Props { quote: string; name: string; role: string; company: string; photo?: string }
+const { quote, name, role, company, photo } = Astro.props;
+const initials = name.split(' ').map((p) => p[0]).join('').slice(0, 2);
+---
+<figure class="cta-quote" data-inline="cta-quote" data-pillar="trust">
+  {photo ? <img class="avatar" src={photo} alt="" width="36" height="36" /> : <span class="avatar" aria-hidden="true">{initials}</span>}
+  <div>
+    <blockquote>“{quote}”</blockquote>
+    <figcaption>{name}, {role} at {company}</figcaption>
+  </div>
+</figure>

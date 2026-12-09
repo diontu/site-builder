@@ -1,0 +1,8 @@
+---
+interface Props { platform: string; rating: string; count: number; href: string; asOf: string }
+const { platform, rating, count, href, asOf } = Astro.props;
+---
+<a class="rating" href={href} data-inline="inline-rating" data-pillar="trust" rel="noopener">
+  <span class="rating__stars" aria-hidden="true">★★★★★</span>
+  <span>Rated <strong>{rating} out of 5</strong> from {count} reviews on {platform} <span class="visually-hidden">(as of {asOf})</span></span>
+</a>

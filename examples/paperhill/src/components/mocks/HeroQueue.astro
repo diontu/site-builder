@@ -1,0 +1,48 @@
+---
+// Hero story (shared/motion.md): an invoice arrives, is read, matches its PO, is routed to Rachel,
+// approved with one click and synced to NetSuite. 6 beats, loops while on screen.
+import MockFrame from '../mock/MockFrame.astro';
+import Cursor from '../mock/Cursor.astro';
+const rows = [
+  { v: 'Quill Print', n: 'QP-1187', a: '$2,416.50', ok: true, s: 'Approved' },
+  { v: 'Oxbow Hotels', n: '88-0412', a: '$9,050.00', ok: false, s: 'Price differs' },
+  { v: 'Redmere Energy', n: 'RE-55120', a: '$31,744.12', ok: true, s: 'With CFO' },
+];
+---
+<MockFrame label="Paperhill approval queue. A $14,280 invoice from Calder Freight arrives from the AP inbox, is read and matched to its purchase order, routed to Rachel, approved in one click and synced to NetSuite as a bill."
+  sidebar app="Paperhill" workspace="Brightwater Foods" user={{ name: 'Rachel', role: 'Finance manager' }}
+  nav={[{ label: 'Inbox', icon: 'inbox', count: 12 }, { label: 'Approvals', icon: 'check2', count: 6 }, { label: 'Payments', icon: 'coins' }, { label: 'Suppliers', icon: 'building' }, { label: 'Reports', icon: 'chart' }]} active={1}
+  group={{ title: 'Synced to', items: ['NetSuite', 'AP inbox', 'Bank feed'] }}
+  data-story data-steps="1300,1300,1400,1000,1400,1600" data-rest="2600">
+  <div class="pp-head"><strong>Approvals</strong><span class="pp-tabs"><span class="is-on">Waiting on you · <span class="mock-swap"><span data-until="1">5</span><span data-at="1">6</span></span></span><span>All open · 41</span></span></div>
+  <div class="pp-table">
+    <div class="pp-tr pp-th"><span>Supplier</span><span>Amount</span><span>PO</span><span>Status</span></div>
+    <div class="pp-tr pp-tr--new" data-at="1" data-fx="collapse" data-on="5">
+      <span><b>Calder Freight</b><small>INV-20931</small></span>
+      <span class="pp-num"><span class="mock-swap"><span class="skel" style="width:70px" data-until="2"></span><span data-at="2" data-fx="type">$14,280.00</span></span></span>
+      <span class="mock-swap">
+        <span class="pp-chip" data-until="2">Reading…</span>
+        <span class="pp-chip" data-at="2" data-until="3">Checking PO…</span>
+        <span class="pp-chip pp-chip--ok" data-at="3" data-fx="pop">3-way match</span>
+      </span>
+      <span class="pp-status mock-swap">
+        <span class="skel" style="width:60px" data-until="3"></span>
+        <span class="pp-muted" data-at="3" data-until="4">Routed to Rachel</span>
+        <span class="pp-approve" data-at="4" data-until="5">Approve</span>
+        <span class="pp-chip pp-chip--ok" data-at="5" data-until="6" data-fx="pop">Approved</span>
+        <span class="pp-chip pp-chip--sync" data-at="6" data-fx="pop">In NetSuite</span>
+      </span>
+    </div>
+    {rows.map((r) => (
+      <div class="pp-tr">
+        <span><b>{r.v}</b><small>{r.n}</small></span>
+        <span class="pp-num">{r.a}</span>
+        <span><span class:list={['pp-chip', r.ok ? 'pp-chip--ok' : 'pp-chip--warn']}>{r.ok ? '3-way match' : 'Price differs'}</span></span>
+        <span class="pp-status"><span class="pp-muted">{r.s}</span></span>
+      </div>
+    ))}
+  </div>
+  <div class="mock-toast" data-at="1" data-until="3" data-fx="drop"><span class="pp-dot"></span><span>New invoice in <b>ap@</b> inbox</span></div>
+  <div class="mock-toast" data-at="6" data-fx="drop"><span class="pp-dot pp-dot--ok"></span><span>Bill <b>INV-20931</b> created in NetSuite</span></div>
+  <Cursor slot="cursor" path="72,92;72,92;66,70;84,58;87.5,36.5;87.5,36.5;76,74" clicks="5" />
+</MockFrame>

@@ -1,0 +1,7 @@
+---
+// Optional CTA row at the end of a long Explain or Trust section (keeps L5: a CTA every ~2 screens).
+import Button from '../Button.astro';
+interface Props { cta?: { label: string; href: string }; reassure?: string }
+const { cta, reassure } = Astro.props;
+---
+{cta && <div class="section-cta"><Button label={cta.label} href={cta.href} />{reassure && <p class="reassure">{reassure}</p>}</div>}

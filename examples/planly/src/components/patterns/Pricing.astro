@@ -1,0 +1,49 @@
+---
+// Show the prices (permit: three-column-pricing). Annual shows the billed amount, never only a per-month figure.
+import SectionHead from './SectionHead.astro';
+import Button from '../Button.astro';
+interface Plan { name: string; for: string; monthly: string; annual?: string; annualBilled?: string; period?: string; features: string[]; plus?: string; cta: { label: string; href: string; kind?: 'primary' | 'secondary' }; recommended?: string }
+interface Props { id?: string; kicker?: string; heading: string; sub?: string; plans: Plan[]; compare?: { rows: string[][]; head: string[] } }
+const { id = 'pricing', kicker, heading, sub, plans, compare } = Astro.props;
+const hasAnnual = plans.some((p) => p.annual);
+---
+<section class="section section--sunken" id={id} data-pattern="pricing" data-pillar="act trust" data-ask aria-labelledby={`${id}-h`}>
+  <div class="container" data-billing="monthly" data-pricing>
+    <SectionHead id={`${id}-h`} kicker={kicker} heading={heading} sub={sub} />
+    {hasAnnual && (
+      <fieldset class="billing" style="border:0;margin-inline:0">
+        <legend class="visually-hidden">Billing period</legend>
+        <label><input type="radio" name={`${id}-billing`} value="monthly" checked /><span>Monthly</span></label>
+        <label><input type="radio" name={`${id}-billing`} value="annual" /><span>Yearly</span></label>
+      </fieldset>
+    )}
+    <ul class="plans" style={`--plans:${plans.length}`} data-reveal-group>
+      {plans.map((p) => (
+        <li class:list={['plan', p.recommended && 'plan--rec']}>
+          {p.recommended && <span class="plan__badge">{p.recommended}</span>}
+          <h3>{p.name}</h3>
+          <p class="plan__for">{p.for}</p>
+          <div class="plan__price">
+            <span class="plan__amounts"><span class="plan__amount" data-monthly>{p.monthly}</span>{p.annual && <span class="plan__amount" data-annual>{p.annual}</span>}</span>
+            {p.period && <span class="plan__period">{p.period}</span>}
+          </div>
+          <p class="plan__billed">{p.annualBilled && <span data-annual>{p.annualBilled}</span>}</p>
+          <ul class="plan__features">{p.plus && <li class="plan__plus">{p.plus}</li>}{p.features.map((f) => <li>{f}</li>)}</ul>
+          <Button label={p.cta.label} href={p.cta.href} kind={p.cta.kind ?? (p.recommended ? 'primary' : 'secondary')} />
+        </li>
+      ))}
+    </ul>
+    <slot />
+    {compare && (
+      <details class="compare"><summary>Compare all features</summary>
+        <table><thead><tr>{compare.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+          <tbody>{compare.rows.map((r) => <tr>{r.map((c, i) => i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>)}</tr>)}</tbody></table>
+      </details>
+    )}
+  </div>
+</section>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-pricing]')) {
+    root.addEventListener('change', (e) => { const t = e.target as HTMLInputElement; if (t.type === 'radio') root.dataset.billing = t.value; });
+  }
+</script>

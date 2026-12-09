@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/patterns/Nav.astro';
+import Hero from '../components/patterns/Hero.astro';
+import LogoBar from '../components/patterns/LogoBar.astro';
+import FeatureSwitcher from '../components/patterns/FeatureSwitcher.astro';
+import FeatureRows from '../components/patterns/FeatureRows.astro';
+import Integrations from '../components/patterns/Integrations.astro';
+import StatStrip from '../components/patterns/StatStrip.astro';
+import PartnerQuotes from '../components/patterns/PartnerQuotes.astro';
+import Pricing from '../components/patterns/Pricing.astro';
+import GuaranteeLine from '../components/patterns/GuaranteeLine.astro';
+import SecurityBadges from '../components/patterns/SecurityBadges.astro';
+import Faq from '../components/patterns/Faq.astro';
+import FinalCta from '../components/patterns/FinalCta.astro';
+import CtaQuote from '../components/patterns/CtaQuote.astro';
+import Footer from '../components/patterns/Footer.astro';
+import HeroIssues from '../components/mocks/HeroIssues.astro';
+import Panel from '../components/mocks/Panel.astro';
+import Speed from '../components/mocks/Speed.astro';
+
+const cta = { label: 'Start for free', href: '/signup' };
+const sales = { label: 'Talk to sales', href: '/sales' };
+const reassure = 'Free for 5,000 errors a month. No card needed.';
+const mark = '<span class="tw-mark" aria-hidden="true"></span>';
+const logos = ['Orbitly', 'Cartwheel', 'Ledgerline', 'Pinemark', 'Quarry', 'Fathom Health', 'Seabright', 'Tollgate', 'Hexmoor', 'Nimbus Pay', 'Railyard', 'Brisk']
+  .map((name) => ({ name, src: `/logos/${name.toLowerCase().replaceAll(' ', '-')}.svg` }));
+---
+<Base
+  title="Tracewell: error monitoring that points to the fix"
+  description="Tracewell groups your app’s errors, shows the line and the commit that caused each one, and alerts the right person. For web, mobile and backend teams. Free for 5,000 errors a month."
+  fonts="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+>
+  <Nav slot="header" brand="Tracewell" mark={mark}
+    links={[{ label: 'Errors', href: '#errors' }, { label: 'Performance', href: '#performance' }, { label: 'Integrations', href: '#integrations' }, { label: 'Pricing', href: '#pricing' }, { label: 'Docs', href: '/docs' }]}
+    signIn={{ label: 'Sign in', href: '/login' }} cta={cta} />
+
+  <Hero
+    headline="Error monitoring that points to the fix"
+    sub="Tracewell groups every error your app throws, shows the line of code and the commit that caused it, and alerts the person who can fix it. For web, mobile and backend teams."
+    cta={cta} secondary={sales} reassure={reassure}>
+    <CtaQuote slot="trust" quote="We used to find out from support tickets. Now the suspect commit is in Slack before the first ticket arrives." name="Ines Moreau" role="Engineering manager" company="Cartwheel" />
+    <HeroIssues slot="mock" />
+  </Hero>
+
+  <LogoBar label="Engineering teams that ship with Tracewell" logos={logos} />
+
+  <FeatureSwitcher id="errors" kicker="Errors" heading="From the first error to the fix" sub="Everything you need to understand an error is on the issue, so you can fix it without asking anyone for steps to reproduce."
+    cta={cta} reassure={reassure}
+    tabs={[
+      { label: 'Grouping', title: 'Thousands of events, one issue', text: 'Errors with the same cause are grouped by stack trace, with counts by browser, device and release.' },
+      { label: 'Stack traces', title: 'Your source code, not the minified bundle', text: 'Source maps are uploaded at build time, so every frame shows your real code and the local variables.' },
+      { label: 'Session replay', title: 'Watch what the user did before it broke', text: 'A privacy-safe replay of the 30 seconds before the error. Text and inputs are masked by default.' },
+      { label: 'Alerts', title: 'Alert the person who can fix it', text: 'Route by project, code owner or severity to Slack, PagerDuty or email. Quiet hours included.' },
+      { label: 'Releases', title: 'Know if a release made things worse', text: 'Crash-free sessions and new issues per release, so you can roll back with data instead of a hunch.' },
+    ]}>
+    <Panel slot="panel-1" focus="group" />
+    <Panel slot="panel-2" focus="trace" />
+    <Panel slot="panel-3" focus="replay" />
+    <Panel slot="panel-4" focus="alerts" />
+    <Panel slot="panel-5" focus="release" />
+  </FeatureSwitcher>
+
+  <FeatureRows id="performance" emphasis cta={cta} reassure={reassure} kicker="Performance" heading="Find the slow part before users feel it"
+    rows={[
+      { label: 'Tracing', title: 'See which part of a request is slow', text: 'Every slow request comes with a trace down to the database query or the outside API that held it up.' },
+      { label: 'Web vitals', title: 'Speed as real users see it', text: 'LCP, INP and CLS from real sessions, per page, with the code that hurts each one.' },
+      { label: 'Monitors', title: 'Uptime and cron jobs in the same place', text: 'Check your endpoints every minute and get told when a scheduled job misses its run.' },
+    ]}>
+    <Speed slot="row-1" kind="trace" />
+    <Speed slot="row-2" kind="vitals" />
+    <Speed slot="row-3" kind="monitors" />
+  </FeatureRows>
+
+  <Integrations id="integrations" heading="Fits the tools your team already uses" sub="SDKs for JavaScript, Python, Go, Ruby, Java, PHP, iOS, Android, React Native and Flutter."
+    items={[
+      { name: 'GitHub', does: 'Suspect commits, code owners, linked PRs' },
+      { name: 'GitLab', does: 'Suspect commits and merge requests' },
+      { name: 'Slack', does: 'Alerts, assign and resolve from a message' },
+      { name: 'PagerDuty', does: 'Page the on-call engineer' },
+      { name: 'Jira', does: 'Create and sync tickets both ways' },
+      { name: 'Linear', does: 'Create and sync issues both ways' },
+      { name: 'Vercel', does: 'Releases and source maps on every deploy' },
+      { name: 'OpenTelemetry', does: 'Send traces you already collect' },
+    ]} more={{ label: 'All integrations and SDKs', href: '/docs/integrations' }} />
+
+  <StatStrip heading="What changed for teams in their first quarter"
+    stats={[{ value: '−46%', label: 'median time to resolve an issue' }, { value: '3 in 4', label: 'errors seen by the team before any user reported them' }, { value: '9 min', label: 'median time to set up the first SDK' }]}
+    note="Source: Tracewell analysis of 640 teams on paid plans, Q3 2026." />
+
+  <PartnerQuotes id="customers" kicker="Customers" heading="Teams that stopped finding bugs in support tickets" tone="sunken" cta={cta} reassure={reassure}
+    quotes={[
+      { quote: 'We used to find out from support tickets. Now the suspect commit is in Slack before the first ticket arrives.', name: 'Ines Moreau', role: 'Engineering manager', company: 'Cartwheel' },
+      { quote: 'Release health is how we decide to roll back now. It took the argument out of it.', name: 'Kofi Asante', role: 'Staff engineer', company: 'Nimbus Pay' },
+      { quote: 'The local variables on the stack trace answer the question I used to spend an hour reproducing.', name: 'Mira Kowalski', role: 'Backend engineer', company: 'Ledgerline' },
+      { quote: 'Our mobile crash rate halved in a quarter because we could finally see which release did it.', name: 'Daniel Ruiz', role: 'Head of mobile', company: 'Fathom Health' },
+    ]} />
+
+  <Pricing id="pricing" kicker="Pricing" heading="Free to start, priced by errors, not seats" sub="Every plan includes unlimited users and every SDK. Pay yearly and get two months free."
+    plans={[
+      { name: 'Developer', for: 'For side projects and trying it out', monthly: '$0', annual: '$0', annualBilled: 'Free forever', period: 'per month', features: ['5,000 errors a month', '30-day history', 'Alerts by email', 'One project'], cta: { label: 'Start for free', href: '/signup', kind: 'secondary' } },
+      { name: 'Team', for: 'For product teams shipping weekly', monthly: '$29', annual: '$24', annualBilled: '$290 billed yearly', period: 'per month', plus: 'Everything in Developer, plus:', features: ['100,000 errors a month', 'Slack, Jira and Linear', 'Suspect commits', 'Release health'], cta: { label: 'Start for free', href: '/signup?plan=team' }, recommended: 'Most teams choose this' },
+      { name: 'Business', for: 'For many teams and services', monthly: '$89', annual: '$74', annualBilled: '$890 billed yearly', period: 'per month', plus: 'Everything in Team, plus:', features: ['500,000 errors a month', 'Session replay', 'Tracing and web vitals', 'SSO and audit log'], cta: { label: 'Try Business free', href: '/signup?plan=business', kind: 'secondary' } },
+    ]}>
+    <GuaranteeLine text="Over 5 million errors a month, or need data residency and a security review? Our team will size a plan with you." href="/sales" linkLabel="Talk to sales" />
+  </Pricing>
+
+  <SecurityBadges asSection heading="Your stack traces stay yours" items={[{ name: 'SOC 2 Type II', detail: 'Report dated Jul 2026' }, { name: 'Data scrubbing', detail: 'Passwords and card numbers removed before storage' }, { name: 'EU or US hosting', detail: 'Your choice per organisation' }, { name: 'SSO (SAML)', detail: 'On Business and above' }]} link={{ label: 'Read the security overview', href: '/security' }} />
+
+  <Faq id="faq" heading="Questions engineers ask before installing the SDK"
+    items={[
+      { q: 'Will the SDK slow my app down?', a: ['The browser SDK adds about 24 KB gzipped and sends events in the background. Session replay loads only when it is switched on.'] },
+      { q: 'What happens if we go over our error limit?', a: ['Tracewell keeps the first events of every issue and samples the rest, so you never lose a new issue. We email you at 80% and 100%; nothing is billed without you choosing it.'] },
+      { q: 'Can we keep personal data out?', a: ['Yes. Passwords, card numbers and auth headers are scrubbed in the SDK before anything is sent, and you can add your own rules. Replays mask all text and inputs by default.'] },
+      { q: 'Do we pay per user?', a: ['No. Every plan has unlimited users. You pay for the number of errors you send.'] },
+      { q: 'When should we talk to sales?', a: ['If you send more than 5 million errors a month, need a specific data region, or need a security questionnaire and contract review. Otherwise, sign up and start.'] },
+    ]} />
+
+  <FinalCta headline="Know about the next bug before your users do" text="Install the SDK in about ten minutes." cta={cta} reassure={reassure}>
+    <CtaQuote slot="trust" quote="Release health is how we decide to roll back now. It took the argument out of it." name="Kofi Asante" role="Staff engineer" company="Nimbus Pay" />
+  </FinalCta>
+
+  <Footer slot="footer" brand="Tracewell" blurb="Error monitoring that points to the fix. Tracewell is a fictional company: an example page built with the site-builder skill (classic · bold · standard)."
+    groups={[
+      { title: 'Product', links: [{ label: 'Errors', href: '#errors' }, { label: 'Performance', href: '#performance' }, { label: 'Integrations', href: '#integrations' }, { label: 'Pricing', href: '#pricing' }] },
+      { title: 'Developers', links: [{ label: 'Docs', href: '/docs' }, { label: 'SDKs', href: '/docs/sdks' }, { label: 'Status', href: '/status' }] },
+      { title: 'Company', links: [{ label: 'Customers', href: '#customers' }, { label: 'Security', href: '/security' }, { label: 'Talk to sales', href: '/sales' }] },
+    ]}
+    contact={{ email: 'hello@tracewell.io' }}
+    legal={[{ label: 'Privacy', href: '/privacy' }, { label: 'Terms', href: '/terms' }]} />
+</Base>

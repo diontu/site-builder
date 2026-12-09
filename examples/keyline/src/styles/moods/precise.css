@@ -1,0 +1,11 @@
+/* Mood: precise & technical (infrastructure, data, security). Short productive motion, small
+   radius, tabular figures, mono accents. Matter-of-fact, formal-leaning copy. */
+:root {
+  --ease: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --ease-out: cubic-bezier(0, 0, 0.38, 0.9);
+  --dur: 150ms;
+  --reveal-dur: 420ms; --reveal-y: 8px; --stagger: 50ms;
+  --hover-lift: 2px; --beat-scale: 0.9;
+  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px;
+  --weight-display: 600; --tracking-display: -0.02em;
+}

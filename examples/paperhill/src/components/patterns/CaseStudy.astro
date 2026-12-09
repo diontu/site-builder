@@ -1,0 +1,27 @@
+---
+import SectionHead from './SectionHead.astro';
+import { atLeast } from '../../site';
+interface Props { id?: string; heading: string; company: string; person: { name: string; role: string; photo?: string }; result: { value: string; label: string }; challenge: string; solution: string; quote: string; link?: { label: string; href: string }; emphasis?: boolean; moment?: boolean }
+const { id = 'case-study', heading, company, person, result, challenge, solution, quote, link, emphasis = false, moment = false } = Astro.props;
+const initials = person.name.split(' ').map((p) => p[0]).join('').slice(0, 2);
+---
+<section class:list={['section', emphasis && 'section--emphasis']} id={id} data-emphasis={emphasis || undefined} data-pattern="case-study" data-pillar="trust explain" aria-labelledby={`${id}-h`}>
+  <div class="container">
+    <SectionHead id={`${id}-h`} kicker={company} heading={heading} typeReveal={moment && emphasis && atLeast("expressive") ? (atLeast("showcase") ? "words" : "lines") : undefined} />
+    <div class="case" data-reveal>
+      <dl>
+        <div><dt>The problem</dt><dd>{challenge}</dd></div>
+        <div><dt>What they changed</dt><dd>{solution}</dd></div>
+        {link && <div><dd><a href={link.href}>{link.label}</a></dd></div>}
+      </dl>
+      <div>
+        <p class="case__result">{result.value}</p>
+        <p class="reassure">{result.label}</p>
+        <figure class="cta-quote" style="margin-top:var(--space-6)">
+          {person.photo ? <img class="avatar" src={person.photo} alt="" /> : <span class="avatar" aria-hidden="true">{initials}</span>}
+          <div><blockquote>“{quote}”</blockquote><figcaption>{person.name}, {person.role}, {company}</figcaption></div>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+// Static row by default; a marquee only with 10+ real logos (permit: logo-marquee).
+interface Logo { name: string; src?: string }
+interface Props { label: string; logos: Logo[] }
+const { label, logos } = Astro.props;
+const marquee = logos.length >= 10;
+const item = (l: Logo) => l.src ? `<img src="${l.src}" alt="${l.name}" height="28">` : `<span class="logo-mark__word">${l.name}</span>`;
+---
+<section class="logos" data-pattern="logo-bar" data-pillar="trust" aria-label={label}>
+  <div class="container">
+    <p class="logos__label">{label}</p>
+    {marquee ? (
+      <div class="marquee" data-marquee>
+        <ul class="marquee__track">
+          {logos.map((l) => <li class="logo-mark" set:html={item(l)} />)}
+          {logos.map((l) => <li class="logo-mark" aria-hidden="true" data-dup set:html={item(l).replace(/alt="[^"]*"/, 'alt=""')} />)}
+        </ul>
+      </div>
+    ) : (
+      <ul class="logos__row">{logos.map((l) => <li class="logo-mark" set:html={item(l)} />)}</ul>
+    )}
+  </div>
+</section>

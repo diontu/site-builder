@@ -1,0 +1,42 @@
+---
+// Steps or a timeline. layout="timeline" gives each step a `when` ("Day 1", "Days 2–5") on a line
+// that draws once in view; use it when time-to-value is the point (often with emphasis).
+import SectionHead from './SectionHead.astro';
+import { atLeast } from '../../site';
+import SectionCta from './SectionCta.astro';
+import { numbered } from './_slots';
+interface Step { title: string; text: string; when?: string }
+interface Props { id?: string; kicker?: string; heading: string; sub?: string; steps: Step[]; layout?: 'steps' | 'timeline'; emphasis?: boolean; moment?: boolean; note?: string; cta?: { label: string; href: string }; reassure?: string }
+const { id = 'how-it-works', kicker, heading, sub, steps, layout = 'steps', emphasis = false, moment = false, note, cta, reassure } = Astro.props;
+const mocks = await numbered(Astro.slots, 'step', steps.length);
+---
+<section class:list={['section', emphasis && 'section--emphasis']} id={id} data-emphasis={emphasis || undefined} data-pattern="how-it-works" data-pillar="explain" aria-labelledby={`${id}-h`}>
+  <div class="container">
+    <SectionHead id={`${id}-h`} kicker={kicker} heading={heading} sub={sub} typeReveal={moment && emphasis && atLeast("expressive") ? (atLeast("showcase") ? "words" : "lines") : undefined} />
+    {layout === 'timeline' ? (
+      <ol class="timeline" style={`--n:${steps.length}`} data-reveal-group>
+        {steps.map((s, i) => (
+          <li class="timeline__item" style={`--i:${i}`}>
+            {s.when && <span class="timeline__when">{s.when}</span>}
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            {mocks[i] && <div class="timeline__visual" set:html={mocks[i]} />}
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <ol class:list={['steps', steps.length === 4 && 'steps--4']} data-reveal-group>
+        {steps.map((s, i) => (
+          <li class="step">
+            <span class="step__num" aria-hidden="true"></span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            {mocks[i] && <div class="step__visual" set:html={mocks[i]} />}
+          </li>
+        ))}
+      </ol>
+    )}
+    {note && <p class="timeline__note" data-reveal>{note}</p>}
+  </div>
+  <div class="container"><SectionCta cta={cta} reassure={reassure} /></div>
+</section>

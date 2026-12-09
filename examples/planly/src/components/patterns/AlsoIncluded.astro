@@ -1,0 +1,27 @@
+---
+// The long tail of features (often 8–16), grouped by the job they do, each with an icon and one line.
+// A real section, not a footnote: it answers "does it also do X?" for the buyer with a checklist.
+import SectionHead from './SectionHead.astro';
+import Icon from '../Icon.astro';
+interface Item { name: string; detail: string; icon?: string }
+interface Group { job: string; items: Item[] }
+interface Props { id?: string; kicker?: string; heading: string; sub?: string; groups: Group[]; tone?: 'plain' | 'sunken' }
+const { id = 'also-included', kicker, heading, sub, groups, tone = 'plain' } = Astro.props;
+const icons = groups.some((g) => g.items.some((i) => i.icon));
+const cols = Math.min(groups.length, groups.length === 4 ? 2 : 3);
+---
+<section class:list={['section', tone === 'sunken' && 'section--sunken']} id={id} data-pattern="also-included" data-pillar="explain" aria-labelledby={`${id}-h`}>
+  <div class="container">
+    <SectionHead id={`${id}-h`} kicker={kicker} heading={heading} sub={sub} />
+    <div class:list={['also', !icons && 'also--plain']} style={`--cols:${cols}`} data-reveal-group>
+      {groups.map((g) => (
+        <div class="also__group">
+          <h3>{g.job}</h3>
+          <ul>{g.items.map((it) => (
+            <li>{icons && <span class="also__icon" aria-hidden="true"><Icon name={it.icon ?? 'check'} /></span>}<div><strong>{it.name}</strong><span>{it.detail}</span></div></li>
+          ))}</ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

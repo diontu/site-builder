@@ -1,0 +1,51 @@
+---
+// Feature-switcher panels: each shows one step of fixing an error, in the Tracewell screen
+// (bare frame: one feature up close, no sidebar).
+import MockFrame from '../mock/MockFrame.astro';
+interface Props { focus: 'group' | 'trace' | 'replay' | 'alerts' | 'release' }
+const { focus } = Astro.props;
+const p = {
+  group: { active: 0, steps: '600,700,700', label: '214 error events grouped into one issue by stack trace, with counts by browser and release.' },
+  trace: { active: 0, steps: '600,700,700', label: 'A stack trace with the original source line and the local variables at the moment of the error; coupon is undefined.' },
+  replay: { active: 0, steps: '700,800,700', label: 'A session replay of the user’s last 30 seconds before the error, paused on the Apply coupon click.' },
+  alerts: { active: 4, steps: '600,600,800', label: 'An alert rule: when a new issue affects more than 100 users in an hour, post to Slack #checkout-alerts and page the on-call engineer.' },
+  release: { active: 2, steps: '500,600,800', label: 'Release health for 4.12.1: crash-free sessions back to 99.8%, three issues resolved, none new.' },
+}[focus];
+---
+<MockFrame label={p.label} data-play data-steps={p.steps}>
+  <div class="tw-panel">
+    {focus === 'group' && (<>
+      <div class="tw-card"><div class="tw-card__h">TypeError in applyCoupon<span class="mock-swap"><span class="tw-chip" data-until="1">1 event</span><span class="tw-chip tw-chip--new" data-at="1" data-fx="pop">214 events · 1 issue</span></span></div>
+        <div class="tw-kv" data-at="2"><span>Browsers</span><b>Chrome 61% · Safari 30% · Firefox 9%</b></div>
+        <div class="tw-kv" data-at="2"><span>First seen</span><b>4.12.0 · 14:02</b></div>
+        <div class="tw-kv" data-at="3"><span>Users affected</span><b>1,180</b></div></div>
+      <div class="tw-row"><span class="tw-mono">fingerprint</span><span class="tw-mono">cart.ts:42 › applyCoupon</span></div>
+    </>)}
+    {focus === 'trace' && (<>
+      <div class="tw-code"><span class="dim">40  export async function applyCoupon(id, coupon) {'{'}</span><span class="dim">41    const cart = await getCart(id)</span><span class="hl">42    const total = cart.summary.total - coupon.amount</span><span class="dim">43    return {'{'} ...cart, total {'}'}</span></div>
+      <div class="tw-card"><div class="tw-card__h">Local variables<span class="tw-chip">frame 1 of 9</span></div>
+        <div class="tw-kv" data-at="1"><span class="tw-mono">id</span><b class="tw-mono">"c_81f2"</b></div>
+        <div class="tw-kv" data-at="2"><span class="tw-mono">cart.summary</span><b class="tw-mono">{'{'} total: 84.00 {'}'}</b></div>
+        <div class="tw-kv tw-row--x" data-at="3"><span class="tw-mono">coupon</span><b class="tw-mono" style="color:#b4232a">undefined</b></div></div>
+    </>)}
+    {focus === 'replay' && (<>
+      <div class="tw-replay"><span class="tw-replay__box"></span><span class="tw-replay__box"></span><span class="tw-replay__box"></span><span class="tw-replay__btn" data-on="2">Apply coupon</span></div>
+      <div class="tw-track"><i style="--w:78%" data-at="1" data-fx="grow"></i><b data-at="2" data-fx="pop"></b></div>
+      <div class="tw-row" data-at="3"><span class="tw-chip tw-chip--new">Error</span><span>Clicked “Apply coupon” with an empty code field</span><span class="tw-mono">0:26</span></div>
+    </>)}
+    {focus === 'alerts' && (<>
+      <div class="tw-card"><div class="tw-card__h">New issue in checkout<span class="tw-chip tw-chip--lime">On</span></div>
+        <div class="tw-row" data-on="1"><b>When</b><span>a new issue affects more than 100 users in an hour</span></div>
+        <div class="tw-row" data-on="2"><b>Then</b><span>post to Slack #checkout-alerts</span></div>
+        <div class="tw-row" data-on="2"><b>And</b><span>page the on-call engineer in PagerDuty</span></div>
+        <span class="mock-swap"><span class="tw-mono" data-until="3">Last fired 6 days ago</span><span class="tw-mono" data-at="3" data-fx="drop">Fired just now · Ana Ruiz paged</span></span></div>
+    </>)}
+    {focus === 'release' && (<>
+      <div class="tw-card"><div class="tw-card__h">Release 4.12.1<span class="mock-swap"><span class="tw-chip" data-until="3">Rolling out</span><span class="tw-chip tw-chip--ok" data-at="3" data-fx="pop">Healthy</span></span></div>
+        <div class="tw-kv" data-at="1"><span>Crash-free sessions</span><b>97.1% → 99.8%</b></div>
+        <div class="tw-kv" data-at="2"><span>Issues resolved</span><b>3</b></div>
+        <div class="tw-kv" data-at="2"><span>New issues</span><b>0</b></div>
+        <div class="tw-kv"><span>Adoption</span><b>82% of sessions</b></div></div>
+    </>)}
+  </div>
+</MockFrame>

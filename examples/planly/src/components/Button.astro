@@ -1,0 +1,6 @@
+---
+// One component for every CTA so the linter can find them: data-cta="primary|secondary".
+interface Props { label: string; href: string; kind?: 'primary' | 'secondary'; size?: 'sm' | 'md' }
+const { label, href, kind = 'primary', size = 'md' } = Astro.props;
+---
+<a class:list={['btn', `btn--${kind}`, size === 'sm' && 'btn--sm']} href={href} data-cta={kind}>{label}</a>

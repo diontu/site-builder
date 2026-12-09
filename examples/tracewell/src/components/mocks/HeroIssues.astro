@@ -1,0 +1,35 @@
+---
+// Hero story: errors spike after a release, a new issue appears grouped, the suspect commit is
+// found, it is assigned to Ana and resolved in the next release. Loops while on screen.
+import MockFrame from '../mock/MockFrame.astro';
+import Cursor from '../mock/Cursor.astro';
+const bars = [12, 14, 10, 13, 15, 11, 12, 14, 13, 12, 10, 13, 15, 12, 11, 14, 12, 13, 11, 12, 14, 13, 12, 15, 11, 13];
+---
+<MockFrame label="Tracewell issue list for the web app. Errors spike after release 4.12.0; a new issue, TypeError in checkout/cart.ts affecting 1,180 users, appears at the top. Tracewell points to the commit that likely caused it, the issue is assigned to Ana Ruiz, and it is resolved in release 4.12.1."
+  sidebar app="Tracewell" workspace="Cartwheel" user={{ name: 'Ana Ruiz', role: 'Frontend' }}
+  nav={[{ label: 'Issues', icon: 'bolt', count: 37 }, { label: 'Performance', icon: 'activity' }, { label: 'Releases', icon: 'rocket' }, { label: 'Monitors', icon: 'clock' }, { label: 'Alerts', icon: 'bell', count: 2 }]} active={0}
+  group={{ title: 'Projects', items: ['web-app', 'api', 'ios', 'android'] }}
+  data-story data-steps="1200,1400,1200,1300,1500" data-rest="2600">
+  <div class="tw-head"><strong>Issues · web-app</strong><span class="tw-mono">last 24 h · production</span></div>
+  <div class="tw-spark">
+    {bars.map((h) => <i style={`--h:${h}%`}></i>)}
+    <i class="hot" style="--h:78%" data-at="1" data-fx="grow"></i><i class="hot" style="--h:96%" data-at="1" data-fx="grow"></i>
+    <i style="--h:20%" data-at="4" data-fx="grow"></i><i style="--h:14%" data-at="4" data-fx="grow"></i>
+  </div>
+  <div class="tw-list">
+    <div class="tw-issue tw-issue--focus" data-at="1" data-fx="collapse">
+      <div class="tw-issue__t"><b>TypeError: Cannot read properties of undefined (reading 'total')</b><span>checkout/cart.ts in applyCoupon · 1,180 users</span></div>
+      <div class="tw-issue__n"><b>214</b>events</div>
+      <span class="mock-swap"><span class="tw-chip tw-chip--new" data-until="3">New · 4.12.0</span><span class="tw-chip" data-at="3" data-until="4" data-fx="pop"><span class="tw-ava">AR</span>Ana</span><span class="tw-chip tw-chip--ok" data-at="4" data-fx="pop">Resolved in 4.12.1</span></span>
+      <div class="tw-sus" data-at="2" data-fx="collapse">
+        <span><b>Suspect commit</b> <span class="tw-mono">a3f9c1</span> by Ana Ruiz · “Apply coupon before tax”</span>
+        <div class="tw-code"><span class="dim">41  const cart = await getCart(id)</span><span class="hl">42  const total = cart.summary.total - coupon.amount</span><span class="dim">43  return {'{'} ...cart, total {'}'}</span></div>
+      </div>
+    </div>
+    <div class="tw-issue"><div class="tw-issue__t"><b>ChunkLoadError: Loading chunk 812 failed</b><span>app/router.ts</span></div><div class="tw-issue__n"><b>38</b>events</div><span class="tw-chip">Ongoing</span></div>
+    <div class="tw-issue"><div class="tw-issue__t"><b>Slow query: SELECT orders by customer</b><span>api/orders.ts · p95 1.9 s</span></div><div class="tw-issue__n"><b>1.2k</b>events</div><span class="tw-chip">Performance</span></div>
+  </div>
+  <div class="mock-toast" data-at="3" data-until="5" data-fx="drop"><span>Alert sent to <b>#checkout-alerts</b> in Slack</span></div>
+  <div class="mock-toast" data-at="5" data-fx="drop"><span>Error rate back to normal · <b>4.12.1</b></span></div>
+  <Cursor slot="cursor" path="60,95;40,42;40,42;84,42;84,42;70,95" clicks="3" />
+</MockFrame>

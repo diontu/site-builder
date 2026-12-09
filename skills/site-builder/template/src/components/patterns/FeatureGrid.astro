@@ -1,0 +1,32 @@
+---
+// 4–6 peer features (permit: three-up-cards). size "lg" makes a bento tile; size must mean importance.
+import SectionHead from './SectionHead.astro';
+import { atLeast } from '../../site';
+import SectionCta from './SectionCta.astro';
+import { numbered } from './_slots';
+interface Item { title: string; text: string; size?: 'lg' | 'wide' }
+interface Props { id: string; kicker?: string; heading: string; sub?: string; items: Item[]; columns?: 2 | 3; tone?: 'plain' | 'sunken'; emphasis?: boolean; moment?: boolean; cta?: { label: string; href: string }; reassure?: string }
+const { id, kicker, heading, sub, items, columns = 3, tone = 'plain', emphasis = false, moment = false, cta, reassure } = Astro.props;
+const visuals = await numbered(Astro.slots, 'card', items.length);
+// One large bento tile: full width when the small tiles fill whole rows below it,
+// otherwise 2 columns wide and as tall as the small tiles stacked beside it.
+const lgCount = items.filter((i) => i.size === 'lg').length;
+const smallCount = items.length - lgCount;
+const lgFull = lgCount === 1 && smallCount % columns === 0;
+const lgVars = lgFull ? `--lg-cols: ${columns}; --lg-rows: 1` : `--lg-rows: ${columns === 3 && lgCount === 1 ? Math.max(2, smallCount) : 2}`;
+---
+<section class:list={['section', emphasis ? 'section--emphasis' : tone === 'sunken' && 'section--sunken']} id={id} data-emphasis={emphasis || undefined} data-pattern="feature-grid" data-pillar="explain" aria-labelledby={`${id}-h`}>
+  <div class="container">
+    <SectionHead id={`${id}-h`} kicker={kicker} heading={heading} sub={sub} typeReveal={moment && emphasis && atLeast("expressive") ? (atLeast("showcase") ? "words" : "lines") : undefined} />
+    <ul class:list={['grid', columns === 2 && 'grid--two']} data-reveal-group>
+      {items.map((it, i) => (
+        <li class:list={['tile', it.size && `tile--${it.size}`]} style={it.size === "lg" ? lgVars : undefined}>
+          <h3>{it.title}</h3>
+          <p>{it.text}</p>
+          {visuals[i] && <div class="tile__visual" set:html={visuals[i]} />}
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="container"><SectionCta cta={cta} reassure={reassure} /></div>
+</section>

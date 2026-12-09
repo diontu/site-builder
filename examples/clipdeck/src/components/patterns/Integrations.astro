@@ -1,0 +1,26 @@
+---
+// Integrations that link to their own page lift on hover; ones that don't, don't (MOT-04).
+import SectionHead from './SectionHead.astro';
+interface Item { name: string; does: string; logo?: string; href?: string }
+interface Props { id?: string; heading: string; sub?: string; items: Item[]; more?: { label: string; href: string } }
+const { id = 'integrations', heading, sub, items, more } = Astro.props;
+---
+<section class="section" id={id} data-pattern="integrations" data-pillar="explain trust" aria-labelledby={`${id}-h`}>
+  <div class="container">
+    <SectionHead id={`${id}-h`} heading={heading} sub={sub} />
+    <ul class="integrations" data-reveal-group>
+      {items.map((it) => {
+        const Tag = it.href ? 'a' : 'div';
+        return (
+          <li>
+            <Tag class="integration" href={it.href}>
+              {it.logo ? <img class="integration__logo" src={it.logo} alt="" width="32" height="32" /> : <span class="integration__logo" aria-hidden="true">{it.name.slice(0, 2)}</span>}
+              <div><strong>{it.name}</strong><span>{it.does}</span></div>
+            </Tag>
+          </li>
+        );
+      })}
+    </ul>
+    {more && <p class="reassure"><a href={more.href}>{more.label}</a></p>}
+  </div>
+</section>

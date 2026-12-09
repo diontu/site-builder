@@ -1,0 +1,30 @@
+---
+// 1–3 features. alternate=false gives the aligned layout (use it for 4+ rows).
+import SectionHead from './SectionHead.astro';
+import { atLeast } from '../../site';
+import SectionCta from './SectionCta.astro';
+import { numbered } from './_slots';
+interface Row { label?: string; title: string; text: string; bullets?: string[] }
+interface Props { id: string; kicker?: string; heading: string; sub?: string; rows: Row[]; alternate?: boolean; tone?: 'plain' | 'sunken'; emphasis?: boolean; moment?: boolean; cta?: { label: string; href: string }; reassure?: string }
+const { id, kicker, heading, sub, rows, alternate = rows.length <= 3, tone = 'plain', emphasis = false, moment = false, cta, reassure } = Astro.props;
+const mocks = await numbered(Astro.slots, 'row', rows.length);
+---
+<section class:list={['section', emphasis ? 'section--emphasis' : tone === 'sunken' && 'section--sunken']} id={id} data-emphasis={emphasis || undefined} data-pattern="feature-rows" data-pillar="explain" aria-labelledby={`${id}-h`}>
+  <div class="container">
+    <SectionHead id={`${id}-h`} kicker={kicker} heading={heading} sub={sub} typeReveal={moment && emphasis && atLeast("expressive") ? (atLeast("showcase") ? "words" : "lines") : undefined} />
+    <div class:list={['rows', alternate && 'rows--alternate']}>
+      {rows.map((r, i) => (
+        <article class="row">
+          <div class="row__copy" data-reveal>
+            {r.label && <span class="kicker">{r.label}</span>}
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+            {r.bullets && <ul class="row__bullets">{r.bullets.map((b) => <li>{b}</li>)}</ul>}
+          </div>
+          <div class="row__visual" data-reveal={alternate && i % 2 === 1 ? 'left' : 'right'} set:html={mocks[i] ?? ''} />
+        </article>
+      ))}
+    </div>
+  </div>
+  <div class="container"><SectionCta cta={cta} reassure={reassure} /></div>
+</section>

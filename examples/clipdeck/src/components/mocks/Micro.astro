@@ -1,0 +1,55 @@
+---
+// Card-sized mocks for the bento grid. Each plays its one action once (data-play).
+interface Props { kind: 'month' | 'captions' | 'previews' | 'besttime' }
+const { kind } = Astro.props;
+const labels = {
+  month: 'A month view with posts on 14 days; dragging Thursday’s post to Friday moves it.',
+  captions: 'Captions written from the video’s audio, with suggested hashtags added.',
+  previews: 'The same video previewed as it will look on TikTok, Reels and Shorts, with each app’s buttons marked.',
+  besttime: 'Best time to post: views by hour for this account, with 6 pm highlighted.',
+};
+const steps = { month: '700,800', captions: '900,700,600', previews: '500,500,500,600', besttime: '400,500,700' }[kind];
+const days = Array.from({ length: 28 }, (_, i) => i + 1);
+const has = new Set([2, 3, 5, 8, 9, 11, 12, 15, 16, 18, 19, 22, 25, 26]);
+---
+<div class="mock cd-micro" role="img" aria-label={labels[kind]} data-play data-steps={steps}>
+  <div aria-hidden="true">
+    {kind === 'month' && (
+      <div class="cd-card">
+        <div class="cd-card__h">December<span class="mock-swap"><span class="cd-chip" data-until="2">14 posts</span><span class="cd-chip cd-chip--ok" data-at="2" data-fx="pop">Moved to Fri 12</span></span></div>
+        <div class="cd-month">{days.map((d) => <i class:list={[has.has(d) && 'has', d === 11 && 'has-2']} data-on={d === 11 ? '1' : d === 12 ? '2' : undefined}>{d}</i>)}</div>
+      </div>
+    )}
+    {kind === 'captions' && (
+      <div class="cd-card">
+        <div class="cd-card__h">Caption<span class="mock-swap"><span class="cd-chip" data-until="1">Listening…</span><span class="cd-chip cd-chip--ok" data-at="1" data-fx="pop">From audio</span></span></div>
+        <div class="cd-type"><span data-at="1" data-fx="type">Thirty seconds, one loaf, zero kneading. Crumb shot at the end.</span> <em data-at="2" data-fx="pop">#sourdough #bread</em></div>
+        <div class="cd-kv" data-at="3"><span>On-screen subtitles</span><b>Burned in · 2 lines</b></div>
+        <div class="cd-kv" data-at="3"><span>Language</span><b>English · detected</b></div>
+        <div class="cd-kv"><span>Length</span><b>64 of 150 characters</b></div>
+      </div>
+    )}
+    {kind === 'previews' && (
+      <div class="cd-card">
+        <div class="cd-card__h">Previews<span class="mock-swap"><span class="cd-chip" data-until="4">3 apps</span><span class="cd-chip cd-chip--ok" data-at="4" data-fx="pop">Caption clear of buttons</span></span></div>
+        <div class="cd-phones">
+          {['TikTok', 'Reels', 'Shorts'].map((p, i) => (
+            <span class="cd-phone" data-at={i + 1} data-fx="pop"><span class="cd-phone__screen"><span class="cd-phone__safe" data-at="4"></span><span class="cd-phone__cap">Sourdough in 30s</span></span>{p}</span>
+          ))}
+        </div>
+        <div class="cd-kv" data-at="4"><span>Dashed line</span><b>where each app’s buttons sit</b></div>
+      </div>
+    )}
+    {kind === 'besttime' && (
+      <div class="cd-card">
+        <div class="cd-card__h">When your viewers watch<span class="cd-chip cd-chip--hot" data-at="3" data-fx="pop">Best: 18:00</span></div>
+        <div class="cd-bars">{[18, 12, 10, 22, 30, 34, 40, 46, 58, 70, 96, 64].map((h, i) => <i style={`--h:${h}%`} data-at={i === 10 ? '3' : undefined} class:list={[i === 10 && 'top']} data-fx={i === 10 ? 'grow' : undefined}></i>)}</div>
+        <div class="cd-axis">{['8', '', '10', '', '12', '', '14', '', '16', '', '18', ''].map((t) => <span>{t}</span>)}</div>
+        <div class="cd-stack" style="gap:6px">
+          <div class="cd-kv" data-at="3"><span>Your top slots</span><b>Thu 18:00 · Sun 11:00 · Tue 19:30</b></div>
+          <div class="cd-kv"><span>Based on</span><b>your last 60 videos</b></div>
+        </div>
+      </div>
+    )}
+  </div>
+</div>

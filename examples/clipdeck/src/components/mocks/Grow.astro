@@ -1,0 +1,40 @@
+---
+// Feature-row mocks for "Know what worked": insights, one inbox for comments, repost suggestions.
+import MockZoom from '../mock/MockZoom.astro';
+interface Props { kind: 'insights' | 'inbox' | 'repost' }
+const { kind } = Astro.props;
+const labels = {
+  insights: 'Insights for one video across three apps: views, watch time and follows gained, with Reels leading.',
+  inbox: 'One inbox with comments from TikTok, Reels and Shorts; a reply is sent to the TikTok comment.',
+  repost: 'A suggestion to repost a video that did well on Reels to TikTok, scheduled for Sunday.',
+};
+const steps = { insights: '400,400,400,700', inbox: '600,600,900,700', repost: '800,800,700' }[kind];
+---
+<MockZoom label={labels[kind]} data-play data-steps={steps}>
+  {kind === 'insights' && (
+    <div class="cd-card">
+      <div class="cd-card__h">Sourdough in 30s · first 48 h<span class="cd-chip">All apps</span></div>
+      {[['TikTok', '18,240', 62], ['Reels', '31,905', 100], ['Shorts', '9,870', 34]].map(([p, v, w], i) => (
+        <div class="cd-stack" style="gap:4px"><div class="cd-kv"><span>{p}</span><b class="cd-num" data-at={i + 1} data-fx="type">{v} views</b></div><div class="cd-meter"><i style={`--w:${w}%`} data-at={i + 1} data-fx="grow"></i></div></div>
+      ))}
+      <div class="cd-kv" data-at="4"><span>Follows gained</span><b>+412 · most from Reels</b></div>
+    </div>
+  )}
+  {kind === 'inbox' && (
+    <div class="cd-stack">
+      <div class="cd-line" data-at="1" data-fx="slide"><span class="cd-ava">JR</span><span><b>@junorae</b> what hydration is this?</span><span class="cd-chip">TikTok</span></div>
+      <div class="cd-line" data-at="2" data-fx="slide"><span class="cd-ava" style="background:#e1306c">KC</span><span><b>kettleandcrumb</b> saving this for Sunday</span><span class="cd-chip">Reels</span></div>
+      <div class="cd-reply" data-at="3" data-fx="drop">You: 78%, and a long cold proof overnight 🙌</div>
+      <div class="cd-line" data-at="4"><span class="cd-ava" style="background:#ff0033">PA</span><span><b>Pocket Atlas</b> need the full recipe</span><span class="cd-chip">Shorts</span></div>
+    </div>
+  )}
+  {kind === 'repost' && (
+    <div class="cd-card">
+      <div class="cd-card__h">Worth posting again<span class="cd-chip cd-chip--hot">Suggestion</span></div>
+      <div class="cd-line"><b>Scoring patterns</b><span class="cd-num">44,100 views on Reels</span></div>
+      <div class="cd-kv" data-at="1"><span>Not posted on</span><b>TikTok</b></div>
+      <div class="cd-kv" data-at="2"><span>Suggested slot</span><b>Sun 14 Dec · 11:00</b></div>
+      <span class="mock-swap" style="align-self:flex-start"><span class="cd-chip cd-chip--on" data-until="3">Schedule repost</span><span class="cd-chip cd-chip--ok" data-at="3" data-fx="pop">Scheduled for Sun 11:00</span></span>
+    </div>
+  )}
+</MockZoom>

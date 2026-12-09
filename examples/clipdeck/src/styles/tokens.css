@@ -1,0 +1,76 @@
+/* Design tokens. The style step (references/style.md) rewrites this file for each site,
+   or imports the values from a design-system-builder artifact. Nothing else should hold a
+   raw colour, font or size. */
+:root {
+  /* Type */
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --weight-display: 650;
+  --tracking-display: -0.025em;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+  --text-3xl: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  --text-statement: clamp(2.75rem, 1.6rem + 4.6vw, 5.25rem); /* emphasis sections only */
+  --leading-tight: 1.08;
+  --leading-body: 1.55;
+
+  /* Colour */
+  --color-bg: #faf8ff;
+  --color-surface: #ffffff;
+  --color-sunken: #f1ecff;
+  --color-ink: #16121f;
+  --color-muted: #564f66;
+  --color-line: #e3dcf2;
+  --color-primary: #6d2ee6;
+  --color-primary-hover: #5a20c9;
+  --color-on-primary: #ffffff;
+  --color-accent: #ffb020;
+  --color-success: #1d7a4a;
+  --color-inverse-bg: #1a1030;
+  --color-inverse-ink: #f7f3ff;
+  --color-inverse-muted: #bdb3d6;
+  /* Emphasis bands and the final CTA panel (default: inverse and primary) */
+  /* --color-emphasis-bg, --color-emphasis-ink, --color-emphasis-muted, --color-emphasis-accent */
+  /* --color-final-bg, --color-final-ink */
+
+  /* Mock colours (product UI inside mocks) */
+  --mock-bg: #ffffff;
+  --mock-chrome: #f5f2fc;
+  --mock-line: #e7e1f3;
+  --mock-skel: #ece7f7;
+  --mock-ink: #1d1729;
+  --mock-muted: #7d7590;
+
+  /* Shape (fallbacks: mood.css sets radius) */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-float: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -12px rgb(0 0 0 / 0.18);
+
+  /* Space and layout */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6.5rem;
+  --space-10: 9rem;
+  --container: 1180px;
+  --container-narrow: 760px;
+  --header-h: 64px;
+
+  /* Motion (fallbacks: mood.css sets easing, durations and pacing) */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 180ms;
+  --marquee-duration: 60s;
+}

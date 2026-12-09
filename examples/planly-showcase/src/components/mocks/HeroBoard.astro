@@ -1,0 +1,51 @@
+---
+// Hero story (shared/motion.md): Dana ticks off "Homepage copy review", it moves to Done, the
+// hand-off rule runs, "Pricing table layout" moves to In progress and Sam is notified. Loops while on screen.
+import MockFrame from '../mock/MockFrame.astro';
+import Cursor from '../mock/Cursor.astro';
+import Icon from '../Icon.astro';
+---
+<MockFrame label="Planly board for a Website refresh project. Dana marks “Homepage copy review” done and it moves to Done. An automation rule then moves the next task, “Pricing table layout”, to In progress and notifies Sam."
+  sidebar app="Planly" workspace="Northfield Studio" user={{ name: 'Dana', role: 'Project lead' }}
+  nav={[{ label: 'Home', icon: 'home' }, { label: 'My tasks', icon: 'check2', count: 6 }, { label: 'Inbox', icon: 'inbox', count: 3 }, { label: 'Reports', icon: 'chart' }]}
+  group={{ title: 'Projects', items: ['Website refresh', 'Client onboarding', 'Q1 launch', 'Brand guidelines'], active: 0 }}
+  data-story data-steps="1200,900,1300,1300,1500" data-rest="2800">
+  <div class="pl-head">
+    <strong>Website refresh</strong>
+    <span class="pl-views"><span class="is-on">Board</span><span>Timeline</span><span>Workload</span></span>
+  </div>
+  <div class="pl-board">
+    <div class="pl-col">
+      <div class="pl-col__head">To do<span class="mock-swap"><span data-until="4">4</span><span data-at="4">3</span></span></div>
+      <div class="pl-card pl-card--leave" data-on="4">
+        <span class="pl-card__t">Pricing table layout</span>
+        <span class="pl-card__meta"><span class="pl-ava pl-ava--s">SO</span><span class="mock-chip">Wed</span></span>
+      </div>
+      <div class="pl-card"><span class="pl-card__t">Collect client logos</span><span class="pl-card__meta"><span class="pl-ava">MK</span><span class="mock-chip">Thu</span></span></div>
+      <div class="pl-card"><span class="pl-card__t">Draft FAQ answers</span><span class="pl-card__meta"><span class="pl-ava">PR</span><span class="mock-chip">Fri</span></span></div>
+    </div>
+    <div class="pl-col">
+      <div class="pl-col__head">In progress<span>2</span></div>
+      <div class="pl-card pl-card--arrive" data-at="4" data-fx="collapse" data-on="4">
+        <span class="pl-card__t">Pricing table layout</span>
+        <span class="pl-card__meta"><span class="pl-ava pl-ava--s">SO</span><span class="mock-chip">Wed</span></span>
+      </div>
+      <div class="pl-card pl-card--focus pl-card--leave" data-on="3">
+        <span class="pl-card__t pl-card__t--check"><span class="pl-box" data-on="2"></span>Homepage copy review</span>
+        <span class="pl-card__meta"><span class="pl-ava">DO</span><span class="mock-chip pl-chip--today">Today</span></span>
+      </div>
+      <div class="pl-card"><span class="pl-card__t">Blog post images</span><span class="pl-card__meta"><span class="pl-ava">MK</span><span class="mock-chip">Tue</span></span></div>
+    </div>
+    <div class="pl-col">
+      <div class="pl-col__head">Done<span class="mock-swap"><span data-until="3">9</span><span data-at="3">10</span></span></div>
+      <div class="pl-card pl-card--done" data-at="3" data-fx="collapse">
+        <span class="pl-card__t pl-card__t--check"><span class="pl-box pl-box--done"></span>Homepage copy review</span>
+        <span class="pl-card__meta"><span class="pl-ava">DO</span><span class="mock-chip">Today</span></span>
+      </div>
+      <div class="pl-card pl-card--done"><span class="pl-card__t">Kickoff call notes</span><span class="pl-card__meta"><span class="pl-ava">DO</span><span class="mock-chip">Mon</span></span></div>
+    </div>
+  </div>
+  <div class="mock-toast" data-at="4" data-until="5" data-fx="drop"><span class="pl-bolt"><Icon name="bolt" size={14} /></span><span>Rule ran: <b>Hand off when done</b></span></div>
+  <div class="mock-toast" data-at="5" data-fx="drop"><span class="pl-ava pl-ava--s">SO</span><span>Sam was notified: <b>Pricing table layout</b> is yours</span></div>
+  <Cursor slot="cursor" path="60,92;48.5,45.5;48.5,45.5;80,70;80,70;72,92" clicks="2" />
+</MockFrame>

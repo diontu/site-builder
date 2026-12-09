@@ -1,0 +1,7 @@
+---
+// A feature mock: one component at full detail on a plain backdrop.
+// Pass data-play and data-steps to make it play its beats once (shared/motion.md).
+interface Props { label: string; [attr: `data-${string}`]: string | boolean | undefined }
+const { label, ...rest } = Astro.props;
+---
+<div class="mock mock-zoom" role="img" aria-label={label} {...rest}><div aria-hidden="true" data-scene><slot /></div></div>

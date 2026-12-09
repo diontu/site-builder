@@ -1,0 +1,63 @@
+---
+// Small card-sized mocks. Each plays its one action once when scrolled into view (data-play).
+interface Props { kind: 'ocr' | 'match' | 'duplicate' | 'portal' | 'connect' | 'rule' | 'forward' }
+const { kind } = Astro.props;
+const labels = {
+  ocr: 'Fields read from a forwarded PDF invoice: supplier, invoice number, date, amount and VAT, each with a confidence check',
+  match: 'Three-way match: the invoice, purchase order 7781 and the goods receipt agree on quantity (40), unit price ($357.00) and line total, within tolerance',
+  duplicate: 'Duplicate warning: invoice QP-1187 from Quill Print was already received on 3 November',
+  portal: 'Supplier portal view: a supplier sees their invoice is approved and scheduled for payment on 28 November',
+  connect: 'ERP connection screen with NetSuite connected and syncing',
+  rule: 'An approval rule: invoices over $10,000 go to the department head, then the CFO',
+  forward: 'A forwarding address ap@yourcompany.paperhill.com receiving invoices',
+};
+const steps = { ocr: '450,450,450,450,450,500', match: '500,500,500,600', duplicate: '700,700', portal: '900,700,600', connect: '900,700', rule: '450,450,450', forward: '900,600' }[kind];
+---
+<div class="mock pp-micro" role="img" aria-label={labels[kind]} data-play data-steps={steps}>
+  <div aria-hidden="true">
+    {kind === 'ocr' && (
+      <div class="pp-fields">
+        {[['Supplier', 'Calder Freight Ltd'], ['Invoice no.', 'INV-20931'], ['Date', '14 Nov 2026'], ['Total', '$14,280.00'], ['Tax', '$2,380.00']].map(([k, v], i) => (
+          <span class="pp-field"><em>{k}</em><b data-at={i + 1} data-fx="type">{v}</b><i class="pp-tick" data-at={i + 2} data-fx="pop">✓</i></span>
+        ))}
+      </div>
+    )}
+    {kind === 'match' && (
+      <div class="pp-match3">
+        <span class="pp-match3__h"></span><span class="pp-match3__h">Invoice</span><span class="pp-match3__h">PO 7781</span><span class="pp-match3__h">Receipt</span>
+        {[['Quantity', '40', '40', '40 received'], ['Unit price', '$357.00', '$357.00', '–'], ['Line total', '$14,280.00', '$14,280.00', '–']].map(([k, a, b, c], i) => (
+          <>
+            <span class="pp-match3__k">{k}</span>
+            <span class="pp-num" data-at={i + 1} data-fx="type">{a}</span>
+            <span class="pp-num" data-at={i + 1} data-fx="type">{b}</span>
+            <span class="pp-num" data-at={i + 1} data-fx="type">{c}</span>
+          </>
+        ))}
+        <span class="pp-match3__foot"><span class="pp-chip pp-chip--ok" data-at="4" data-fx="pop">All three agree · within 2% tolerance</span><span class="pp-muted" data-at="4">Ready to approve</span></span>
+      </div>
+    )}
+    {kind === 'duplicate' && (
+      <div class="pp-dup">
+        <span class="pp-line"><b>QP-1187</b><span class="pp-muted">Quill Print · $2,416.50</span><span class="pp-chip">Received 12 Nov</span></span>
+        <span class="pp-line"><b>QP-1187</b><span class="pp-muted">Quill Print · $2,416.50</span><span class="pp-chip pp-chip--ok">Approved 5 Nov</span></span>
+      </div>
+      <div class="pp-alert" data-at="1" data-fx="slide"><b>Possible duplicate</b><span>QP-1187 from Quill Print, $2,416.50, was received on 3 Nov and approved on 5 Nov.</span><span class="pp-alert__acts" data-at="2"><span>Reject</span><span>Keep both</span></span></div>
+    )}
+    {kind === 'portal' && (
+      <div class="pp-portal"><span class="pp-portal__t">Your invoices with Brightwater Foods</span>
+        <span class="pp-line"><b>INV-20931</b><span class="mock-swap"><span class="pp-chip" data-until="1">In review</span><span class="pp-chip pp-chip--ok" data-at="1" data-fx="pop">Approved</span></span><span class="pp-muted mock-swap"><span data-until="2">Due 28 Nov</span><span data-at="2">Paid on 28 Nov</span></span></span>
+        <span class="pp-line" data-at="3"><b>INV-20977</b><span class="pp-chip">In review</span><span class="pp-muted">Due 9 Dec</span></span>
+        <span class="pp-line"><b>INV-20855</b><span class="pp-chip pp-chip--ok">Paid</span><span class="pp-muted">Paid on 14 Nov</span></span>
+      </div>
+    )}
+    {kind === 'connect' && (
+      <div class="pp-line pp-line--card"><b>NetSuite</b><span class="mock-swap"><span class="pp-chip" data-until="1">Connecting…</span><span class="pp-chip pp-chip--ok" data-at="1" data-fx="pop">Connected</span></span><span class="pp-muted" data-at="2">Synced 2 min ago</span></div>
+    )}
+    {kind === 'rule' && (
+      <div class="pp-steps"><span data-at="1" data-fx="slide">Over <b>$10,000</b></span><span data-at="2" data-fx="slide">→ Dept. head</span><span data-at="3" data-fx="slide">→ CFO</span></div>
+    )}
+    {kind === 'forward' && (
+      <div class="pp-line pp-line--card"><span class="pp-mono">ap@yourco.paperhill.com</span><span class="pp-chip mock-swap" data-on="1"><span data-until="1">26 today</span><span data-at="1" data-fx="drop">27 today</span></span></div>
+    )}
+  </div>
+</div>

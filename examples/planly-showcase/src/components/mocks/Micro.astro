@@ -1,0 +1,68 @@
+---
+// Small card-sized mocks for the grids. kind picks which one.
+interface Props { kind: 'templates' | 'recurring' | 'dependency' | 'comments' | 'digest' | 'mobile' }
+const { kind } = Astro.props;
+const labels = {
+  templates: 'Template picker with Client onboarding, Website launch and Weekly sprint templates',
+  recurring: 'A task “Send weekly report” that repeats every Monday',
+  dependency: 'Task “Publish site” blocked by “Final QA”',
+  comments: 'A comment on a task mentioning Marcus, a reply with the photos attached, and the thread marked resolved',
+  digest: 'Monday digest email listing 3 tasks due this week and 1 overdue',
+  mobile: 'Planly phone app showing today’s tasks',
+};
+const steps = { templates: '700,800', recurring: '800,800', dependency: '800,800', comments: '700,900,800', digest: '400,400,400', mobile: '900,700' }[kind];
+---
+<div class="mock pl-micro" role="img" aria-label={labels[kind]} data-play data-steps={steps}>
+  <div aria-hidden="true">
+    {kind === 'templates' && (
+      <div class="pl-stack">
+        <span class="pl-tpl" data-on="1">Client onboarding <em class="mock-swap"><span data-until="2">12 tasks</span><span data-at="2">Added 12 tasks</span></em></span>
+        <span class="pl-tpl">Website launch <em>18 tasks</em></span>
+        <span class="pl-tpl">Weekly sprint <em>6 tasks</em></span>
+        <span class="pl-tpl">Event plan <em>22 tasks</em></span>
+      </div>
+    )}
+    {kind === 'recurring' && (
+      <div class="pl-stack">
+        <span class="pl-row"><span class="pl-box" data-on="1"></span>Send weekly report<span class="mock-swap" style="margin-left:auto"><span class="mock-chip pl-chip--blue" data-until="2">Every Mon</span><span class="mock-chip pl-chip--on" data-at="2" data-fx="pop">Next: Mon 15 Dec</span></span></span>
+        <span class="pl-row"><span class="pl-box"></span>Invoice retainer clients<span class="mock-chip pl-chip--blue">1st of month</span></span>
+        <span class="pl-row"><span class="pl-box"></span>Back up project files<span class="mock-chip pl-chip--blue">Every Fri</span></span>
+      </div>
+    )}
+    {kind === 'dependency' && (
+      <div class="pl-stack">
+        <span class="pl-row"><span class="pl-box pl-box--done"></span>Write launch copy<span class="mock-chip">Done</span></span>
+        <span class="pl-dep" aria-hidden="true"></span>
+        <span class="pl-row"><span class="pl-box" data-on="1"></span>Final QA</span>
+        <span class="pl-dep" aria-hidden="true"></span>
+        <span class="pl-row"><span class="pl-box"></span>Publish site<span class="mock-swap" style="margin-left:auto"><span class="mock-chip pl-chip--warn" data-until="2">Blocked</span><span class="mock-chip pl-chip--on" data-at="2" data-fx="pop">Ready to start</span></span></span>
+      </div>
+    )}
+    {kind === 'comments' && (
+      <div class="pl-stack">
+        <span class="pl-comment" data-at="1" data-fx="slide"><span class="pl-ava">DO</span><span><b>Dana</b> <i class="pl-at">@Marcus</i> can you send the site photos by Thu?</span></span>
+        <span class="pl-comment pl-comment--reply" data-at="2" data-fx="slide"><span class="pl-ava">MK</span><span><b>Marcus</b> On it, uploading tonight.</span></span>
+        <span class="pl-file" data-at="3" data-fx="pop">site-photos.zip · 48 MB</span>
+        <span class="pl-reacts" data-at="3"><span class="mock-chip pl-chip--on">Resolved by Dana</span></span>
+      </div>
+    )}
+    {kind === 'digest' && (
+      <div class="pl-mail">
+        <span class="pl-mail__subj">Your week in Planly</span><span class="pl-mail__from">Monday 8:00 · 4 due, 1 overdue</span>
+        <span class="pl-row" data-at="1">Homepage copy review<span class="mock-chip">Mon</span></span>
+        <span class="pl-row" data-at="2">Pricing table layout<span class="mock-chip">Wed</span></span>
+        <span class="pl-row" data-at="3">Client logos from Marcus<span class="mock-chip">Thu</span></span>
+        <span class="pl-row" data-at="3">Invoice: Kiln Coffee<span class="mock-chip pl-chip--warn">Overdue</span></span>
+      </div>
+    )}
+    {kind === 'mobile' && (
+      <div class="pl-phone">
+        <span class="pl-phone__title">Today</span>
+        <span class="pl-row"><span class="pl-box pl-box--done"></span>Standup notes</span>
+        <span class="pl-row"><span class="pl-box" data-on="1"></span>Homepage copy review</span>
+        <span class="pl-row"><span class="pl-box"></span>Call Brightside</span>
+        <span class="pl-phone__new" data-at="2" data-fx="drop">Marcus commented on Homepage copy review</span>
+      </div>
+    )}
+  </div>
+</div>

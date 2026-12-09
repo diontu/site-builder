@@ -1,0 +1,10 @@
+---
+import MockZoom from '../mock/MockZoom.astro';
+---
+<MockZoom label="Reminders: a nudge that “Pricing table layout” is due tomorrow, and a note that “Client logos” has been waiting on Marcus for 3 days, with a nudge sent." data-play data-steps="700,800,900">
+  <div class="pl-stack pl-notes">
+    <div class="pl-note" data-at="1" data-fx="drop"><span class="pl-note__dot"></span><div><b>Due tomorrow</b><span>Pricing table layout · Sam</span></div><span class="pl-note__act">Snooze</span></div>
+    <div class="pl-note pl-note--warn" data-at="2" data-fx="drop"><span class="pl-note__dot"></span><div><b>Waiting 3 days</b><span>Collect client logos · Marcus</span></div><span class="pl-note__act mock-swap" data-on="3"><span data-until="3">Nudge</span><span data-at="3">Nudged</span></span></div>
+    <div class="pl-note pl-note--ghost"><span class="pl-note__dot"></span><div><span class="skel" style="width:40%"></span><span class="skel" style="width:65%;margin-top:6px"></span></div></div>
+  </div>
+</MockZoom>

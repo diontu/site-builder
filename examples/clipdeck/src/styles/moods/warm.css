@@ -1,0 +1,11 @@
+/* Mood: warm & human (small teams, services, people-first tools). Soft, rounded, gentle
+   easing, a little more space. Warm neutrals; casual, friendly copy (never jokey near money). */
+:root {
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 220ms;
+  --reveal-dur: 700ms; --reveal-y: 16px; --stagger: 80ms;
+  --hover-lift: 4px; --beat-scale: 1;
+  --radius-sm: 10px; --radius-md: 16px; --radius-lg: 24px;
+  --weight-display: 650; --tracking-display: -0.025em;
+}

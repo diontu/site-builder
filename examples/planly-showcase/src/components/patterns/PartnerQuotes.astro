@@ -1,0 +1,76 @@
+---
+// 2 quotes: static grid. 3–5: carousel (no autoplay). 6+: marquee (pauses on hover/focus, static under reduced motion).
+import SectionHead from './SectionHead.astro';
+import SectionCta from './SectionCta.astro';
+interface Quote { quote: string; name: string; role: string; company: string; photo?: string }
+interface Props { id?: string; kicker?: string; heading: string; sub?: string; quotes: Quote[]; format?: 'grid' | 'carousel' | 'marquee'; tone?: 'plain' | 'sunken'; cta?: { label: string; href: string }; reassure?: string }
+const { id = 'customers', kicker, heading, sub, quotes, tone = 'plain', cta, reassure } = Astro.props;
+const format = Astro.props.format ?? (quotes.length >= 6 ? 'marquee' : quotes.length >= 3 ? 'carousel' : 'grid');
+const initials = (n: string) => n.split(' ').map((p) => p[0]).join('').slice(0, 2);
+const half = Math.ceil(quotes.length / 2);
+const rows = format === 'marquee' && quotes.length >= 10 ? [quotes.slice(0, half), quotes.slice(half)] : [quotes];
+---
+<section class:list={['section', tone === 'sunken' && 'section--sunken']} id={id} data-pattern="partner-quotes" data-pillar="trust" data-format={format} aria-labelledby={`${id}-h`}>
+  <div class="container">
+    <SectionHead id={`${id}-h`} kicker={kicker} heading={heading} sub={sub} />
+  </div>
+  {format === 'grid' && (
+    <div class="container"><ul class="quotes-grid" data-reveal-group>
+      {quotes.map((q) => <li><figure class="quote-card"><blockquote>“{q.quote}”</blockquote><figcaption>{q.photo ? <img class="avatar" src={q.photo} alt="" /> : <span class="avatar" aria-hidden="true">{initials(q.name)}</span>}<div>{q.name}<span>{q.role}, {q.company}</span></div></figcaption></figure></li>)}
+    </ul></div>
+  )}
+  {format === 'marquee' && (
+    <div class="quotes-marquee">
+      {rows.map((row, r) => (
+        <div class="marquee" data-marquee>
+          <ul class:list={['marquee__track', r === 1 && 'marquee__track--reverse']}>
+            {row.map((q) => <li><figure class="quote-card"><blockquote>“{q.quote}”</blockquote><figcaption><span class="avatar" aria-hidden="true">{initials(q.name)}</span><div>{q.name}<span>{q.role}, {q.company}</span></div></figcaption></figure></li>)}
+            {row.map((q) => <li aria-hidden="true" data-dup><figure class="quote-card"><blockquote>“{q.quote}”</blockquote><figcaption><span class="avatar">{initials(q.name)}</span><div>{q.name}<span>{q.role}, {q.company}</span></div></figcaption></figure></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  )}
+  {format === 'carousel' && (
+    <div class="container">
+      <div class="carousel" data-carousel aria-roledescription="carousel" aria-label={heading}>
+        <div class="carousel__viewport">
+          <ul class="carousel__track">
+            {quotes.map((q, i) => (
+              <li class="carousel__slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${quotes.length}`}>
+                <figure class="quote-card"><blockquote>“{q.quote}”</blockquote><figcaption>{q.photo ? <img class="avatar avatar--lg" src={q.photo} alt="" /> : <span class="avatar avatar--lg" aria-hidden="true">{initials(q.name)}</span>}<div>{q.name}<span>{q.role}, {q.company}</span></div></figcaption></figure>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="carousel__controls">
+          <button class="carousel__btn" type="button" data-prev aria-label="Previous quote">←</button>
+          <button class="carousel__btn" type="button" data-next aria-label="Next quote">→</button>
+          {quotes.map((q, i) => <button class="carousel__pick" type="button" data-pick={i} aria-label={`Quote ${i + 1}: ${q.company}`} aria-current={i === 0 ? 'true' : 'false'}>{i + 1}</button>)}
+          <span class="carousel__status" aria-live="polite">1 of {quotes.length}</span>
+        </div>
+      </div>
+    </div>
+  )}
+  <div class="container"><SectionCta cta={cta} reassure={reassure} /></div>
+</section>
+<script>
+  for (const c of document.querySelectorAll<HTMLElement>('[data-carousel]')) {
+    const track = c.querySelector<HTMLElement>('.carousel__track')!;
+    const slides = [...track.children] as HTMLElement[];
+    const picks = [...c.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+    const status = c.querySelector<HTMLElement>('.carousel__status')!;
+    let i = 0;
+    const go = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      track.style.transform = `translateX(-${i * 100}%)`;
+      slides.forEach((s, j) => s.toggleAttribute('inert', j !== i));
+      picks.forEach((p, j) => p.setAttribute('aria-current', String(j === i)));
+      status.textContent = `${i + 1} of ${slides.length}`;
+    };
+    if (matchMedia('(min-width: 701px)').matches) go(0);
+    c.querySelector('[data-prev]')!.addEventListener('click', () => go(i - 1));
+    c.querySelector('[data-next]')!.addEventListener('click', () => go(i + 1));
+    picks.forEach((p, j) => p.addEventListener('click', () => go(j)));
+  }
+</script>

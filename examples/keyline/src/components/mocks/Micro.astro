@@ -1,0 +1,49 @@
+---
+// Card-sized mocks for "the controls auditors ask about". Each plays once (data-play).
+interface Props { kind: 'policy' | 'breakglass' | 'review' | 'standing' }
+const { kind } = Astro.props;
+const labels = {
+  policy: 'An access policy written as code: production data needs a database owner’s approval, read-only, one hour at most.',
+  breakglass: 'Break-glass access during an incident: granted at once, with two people notified and a review opened.',
+  review: 'A quarterly access review: 3 of 18 grants flagged as unused for 90 days and removed.',
+  standing: 'Standing admin access across the company, falling from 142 people to 0 over six months.',
+};
+const steps = { policy: '600,700', breakglass: '600,700,700', review: '500,600,700', standing: '300,300,300,300,300,300,600' }[kind];
+---
+<div class="mock kl-micro" role="img" aria-label={labels[kind]} data-play data-steps={steps}>
+  <div aria-hidden="true">
+    {kind === 'policy' && (
+      <div class="kl-code"><span class="k">policy</span> "prod-data" {'{'}
+  resources = <span data-on="1">["orders-db", "billing-db"]</span>
+  access    = "read-only"
+  max_time  = <span data-on="1">"1h"</span>
+  approvers = <span data-on="2">group("db-owners")</span>
+{'}'}</div>
+    )}
+    {kind === 'breakglass' && (
+      <div class="kl-stack">
+        <div class="kl-row"><b>Break glass</b><span class="kl-mono">payments-api · admin · 30 min</span><span class="mock-swap"><span class="kl-chip kl-chip--wait" data-until="1">Pending</span><span class="kl-chip kl-chip--live" data-at="1" data-fx="pop">Granted now</span></span></div>
+        <div class="kl-row" data-at="2" data-fx="slide"><span class="kl-ava">SK</span><span>Security lead notified</span><span class="kl-mono">14:03</span></div>
+        <div class="kl-row" data-at="3" data-fx="slide"><span class="kl-ava">VP</span><span>Review opened for VP Eng</span><span class="kl-chip">Due in 24 h</span></div>
+        <div class="kl-row"><span>Session</span><span class="kl-mono">recorded · ends 14:33</span><span class="kl-chip kl-chip--live">Live</span></div>
+      </div>
+    )}
+    {kind === 'review' && (
+      <div class="kl-card">
+        <div class="kl-card__h">Q4 access review<span class="kl-mono">18 grants</span></div>
+        <div class="kl-row" data-on="1"><span class="kl-mono">j.ortiz → billing-db admin</span><span class="kl-chip kl-chip--wait">Unused 94 days</span></div>
+        <div class="kl-row" data-on="1"><span class="kl-mono">ci-bot → prod k8s</span><span class="kl-chip kl-chip--wait">Unused 120 days</span></div>
+        <div class="kl-row" data-on="1"><span class="kl-mono">a.lee → orders-db write</span><span class="kl-chip kl-chip--wait">Unused 91 days</span></div>
+        <span class="mock-swap" style="align-self:flex-start"><span class="kl-btn kl-btn--go" data-until="3" data-on="2">Remove 3 grants</span><span class="kl-chip kl-chip--ok" data-at="3" data-fx="pop">3 removed · signed off by Lena Ward</span></span>
+      </div>
+    )}
+    {kind === 'standing' && (
+      <div class="kl-card">
+        <div class="kl-card__h">People with standing prod admin<span class="kl-chip kl-chip--ok" data-at="7" data-fx="pop">0 today</span></div>
+        {[['Jun', 142, 100], ['Jul', 118, 83], ['Aug', 61, 43], ['Sep', 30, 21], ['Oct', 12, 9], ['Nov', 4, 3], ['Dec', 0, 0]].map(([m, n, w], i) => (
+          <div class="kl-kv" data-at={i + 1}><span>{m}</span><span style="display:grid;grid-template-columns:1fr 34px;gap:8px;align-items:center"><span class="kl-bar"><i style={`--w:${w}%`} data-at={i + 1} data-fx="grow"></i></span><b class="kl-num">{n}</b></span></div>
+        ))}
+      </div>
+    )}
+  </div>
+</div>

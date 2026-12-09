@@ -1,0 +1,5 @@
+---
+interface Props { w?: string; lg?: boolean }
+const { w = '100%', lg = false } = Astro.props;
+---
+<span class:list={['skel', lg && 'skel--lg']} style={`width:${w}`} aria-hidden="true"></span>

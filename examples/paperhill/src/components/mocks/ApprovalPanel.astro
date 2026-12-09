@@ -1,0 +1,64 @@
+---
+// One frame for the Approve switcher; the focused component changes per tab.
+import MockFrame from '../mock/MockFrame.astro';
+interface Props { focus: 'rules' | 'anywhere' | 'delegate' | 'escalate' | 'comments' | 'audit' }
+const { focus } = Astro.props;
+const labels = {
+  rules: 'Approval rules editor: invoices under $2,000 auto-approve when matched; $2,000 to $10,000 go to the budget owner; over $10,000 also need the CFO.',
+  anywhere: 'A Slack message from Paperhill with an invoice summary and Approve and Ask a question buttons.',
+  delegate: 'Out-of-office delegation: Rachel’s approvals go to Tom from 22 to 29 December.',
+  escalate: 'Escalation setting: if an invoice waits 3 days, remind the approver; after 5 days, send it to their manager.',
+  comments: 'A comment thread on an invoice asking why the freight charge is higher, with the answer attached.',
+  audit: 'Audit trail of one invoice: received, read, matched, approved by Rachel Imbert, approved by the CFO, exported to NetSuite.',
+};
+// Approving from Slack happens in Slack, so that panel uses a Slack-style frame, not Paperhill's own.
+const slack = focus === 'anywhere';
+const steps = { rules: '450,450,450,600', anywhere: '700,900,800', delegate: '600,800', escalate: '600,700,700', comments: '700,900,600', audit: '350,350,350,350,350' }[focus];
+---
+<MockFrame label={labels[focus]} sidebar={slack} app="Slack" workspace="Brightwater Foods" user={{ name: 'Rachel', role: 'Finance manager' }}
+  nav={[{ label: 'Threads', icon: 'message' }, { label: 'Mentions', icon: 'at', count: 1 }]} group={{ title: 'Channels', items: ['# ap-approvals', '# finance-team', '# general'], active: 0 }} data-play data-steps={steps}>
+  {focus === 'rules' && (
+    <div class="pp-rules">
+      <strong>Approval rules</strong>
+      {[['Under $2,000', 'Auto-approve when matched'], ['$2,000 – $10,000', 'Budget owner'], ['Over $10,000', 'Budget owner, then CFO']].map(([k, v], i) => (
+        <div class="pp-rule" data-at={i + 1} data-fx="slide" data-on={i === 2 ? 4 : undefined}><span class="pp-num">{k}</span><span>{v}</span></div>
+      ))}
+      <span class="skel" style="width:40%"></span>
+    </div>
+  )}
+  {focus === 'anywhere' && (
+    <div class="pp-slack">
+      <div class="pp-chan"><b># ap-approvals</b><span>Invoices waiting on someone · 9 members</span></div>
+      <div class="pp-msg"><span class="pp-sava">TK</span><div><b>Tom Kerr</b> <small>9:20</small><p>Oxbow Hotels says the price change was agreed, PO is being updated</p></div></div>
+      <span class="pp-slack__who"><b>Paperhill</b> <small>app · 9:41</small></span>
+      <div class="pp-slack__card" data-at="1" data-fx="slide"><b>Calder Freight · $14,280.00</b><span>INV-20931 · matched to PO 7781 · due 28 Nov</span>
+        <span class="pp-slack__btns"><span class="pp-approve" data-on="2">Approve</span><span class="pp-btn2">Ask a question</span></span></div>
+      <span class="pp-c pp-c--r" data-at="3" data-fx="drop"><b>Paperhill</b> Approved by Rachel Imbert. Sent to the CFO.</span>
+      <div class="pp-compose">Message #ap-approvals</div>
+    </div>
+  )}
+  {focus === 'delegate' && (
+    <div class="pp-rules"><strong>Out of office</strong>
+      <div class="pp-rule" data-at="1" data-fx="slide" data-on="2"><span>Rachel Imbert → Tom Kerr</span><span class="pp-num">22–29 Dec</span></div>
+      <span class="pp-muted" style="font-size:12px">Approvals and reminders go to Tom while Rachel is away.</span>
+      <span class="skel" style="width:55%"></span></div>
+  )}
+  {focus === 'escalate' && (
+    <div class="pp-rules"><strong>Escalations</strong>
+      <div class="pp-rule" data-at="1" data-fx="slide"><span>Waiting 3 days</span><span>Remind the approver</span></div>
+      <div class="pp-rule" data-at="2" data-fx="slide" data-on="3"><span>Waiting 5 days</span><span>Send to their manager</span></div>
+      <span class="skel" style="width:35%"></span></div>
+  )}
+  {focus === 'comments' && (
+    <div class="pp-thread">
+      <span class="pp-c" data-at="1" data-fx="slide"><b>Tom</b> Freight is $640 higher than last month. Fuel surcharge?</span>
+      <span class="pp-c pp-c--r" data-at="2" data-fx="slide"><b>Rachel</b> Yes, Calder’s notice from 1 Nov is attached. OK to approve.</span>
+      <span class="pp-file" data-at="3" data-fx="pop">calder-surcharge-nov.pdf</span>
+    </div>
+  )}
+  {focus === 'audit' && (
+    <ol class="pp-audit">
+      {[['14 Nov 09:12', 'Received by email'], ['14 Nov 09:12', 'Fields read, PO 7781 matched'], ['14 Nov 11:40', 'Approved by Rachel Imbert'], ['15 Nov 08:03', 'Approved by CFO'], ['15 Nov 08:04', 'Exported to NetSuite']].map(([t, e], i) => <li data-at={i + 1} data-fx="slide"><span class="pp-mono">{t}</span>{e}</li>)}
+    </ol>
+  )}
+</MockFrame>

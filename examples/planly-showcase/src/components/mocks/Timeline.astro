@@ -1,0 +1,21 @@
+---
+import MockZoom from '../mock/MockZoom.astro';
+const rows = [
+  { t: 'Discovery', s: 0, w: 2, c: 'a' },
+  { t: 'Wireframes', s: 2, w: 2, c: 'b' },
+  { t: 'Copy', s: 3, w: 3, c: 'b' },
+  { t: 'Build', s: 4, w: 3, c: 'c', dep: true },
+  { t: 'Launch', s: 7, w: 1, c: 'd' },
+];
+---
+<MockZoom label="Timeline view: five phases from Discovery to Launch across eight weeks. Build is linked to Copy, so it starts when Copy finishes." data-play data-steps="350,350,350,700,500">
+  <div class="pl-tl">
+    <div class="pl-tl__weeks">{Array.from({ length: 8 }, (_, i) => <span>W{i + 1}</span>)}</div>
+    {rows.map((r, i) => (
+      <div class="pl-tl__row">
+        <span class="pl-tl__name">{r.t}</span>
+        <span class="pl-tl__track"><span class:list={['pl-tl__bar', `pl-tl__bar--${r.c}`]} data-at={i + 1} data-fx="grow" style={`left:${(r.s / 8) * 100}%;width:${(r.w / 8) * 100}%`}>{r.dep && <span class="pl-tl__link">after Copy</span>}</span></span>
+      </div>
+    ))}
+  </div>
+</MockZoom>

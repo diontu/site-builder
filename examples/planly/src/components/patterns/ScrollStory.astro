@@ -1,0 +1,37 @@
+---
+// A pinned product visual with 3–4 steps scrolling past it (patterns/sections/scroll-story.md).
+// Scrolling is never taken over: the page scrolls normally and the step in the middle of the
+// screen chooses which visual the stage shows. Below 961px, under reduced motion, and at
+// impact "standard", every step simply shows its own visual inline.
+import SectionHead from './SectionHead.astro';
+import SectionCta from './SectionCta.astro';
+import { numbered } from './_slots';
+import { atLeast } from '../../site';
+interface Step { label?: string; title: string; text: string }
+interface Props { id: string; kicker?: string; heading: string; sub?: string; steps: Step[]; tone?: 'plain' | 'sunken'; cta?: { label: string; href: string }; reassure?: string }
+const { id, kicker, heading, sub, steps, tone = 'plain', cta, reassure } = Astro.props;
+const visuals = await numbered(Astro.slots, 'step', steps.length);
+const pin = atLeast('expressive');
+---
+<section class:list={['section', 'story', tone === 'sunken' && 'section--sunken']} id={id} data-pattern="scroll-story" data-pillar="explain" data-scroll-story={pin || undefined} data-moment={pin ? 'scroll-story' : undefined} aria-labelledby={`${id}-h`}>
+  <div class="container">
+    <SectionHead id={`${id}-h`} kicker={kicker} heading={heading} sub={sub} />
+    <div class="story__grid">
+      <ol class="story__steps">
+        {steps.map((s, i) => (
+          <li class="story__step">
+            <div class="story__copy">
+              <span class="story__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              {s.label && <span class="kicker">{s.label}</span>}
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+            {visuals[i] && <div class="story__visual" set:html={visuals[i]} />}
+          </li>
+        ))}
+      </ol>
+      <div class="story__aside"><div class="story__stage"></div><span class="story__rail" aria-hidden="true"><i></i></span></div>
+    </div>
+  </div>
+  <div class="container"><SectionCta cta={cta} reassure={reassure} /></div>
+</section>

@@ -1,0 +1,18 @@
+---
+import MockZoom from '../mock/MockZoom.astro';
+const people = [
+  { n: 'Dana', h: 28, cap: 32 }, { n: 'Marcus', h: 41, cap: 32 }, { n: 'Priya', h: 19, cap: 32 }, { n: 'Sam', h: 30, cap: 32 },
+];
+---
+<MockZoom label="Workload this week: Marcus is booked for 41 of 32 hours; Dana, Priya and Sam are under capacity." data-play data-steps="300,300,300,300,900">
+  <div class="pl-load">
+    <div class="pl-load__head"><strong>This week</strong><span>hours booked / 32</span></div>
+    {people.map((p, i) => (
+      <div class="pl-load__row" data-on={p.h > p.cap ? 5 : undefined}>
+        <span class="pl-load__name">{p.n}</span>
+        <span class="pl-load__track"><span class="pl-load__bar" data-at={i + 1} data-fx="grow" style={`width:${Math.min(100, (p.h / 44) * 100)}%`}></span><span class="pl-load__cap" style={`left:${(32 / 44) * 100}%`}></span></span>
+        <span class="pl-load__h">{p.h}h</span>
+      </div>
+    ))}
+  </div>
+</MockZoom>

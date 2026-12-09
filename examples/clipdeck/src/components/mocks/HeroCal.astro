@@ -1,0 +1,45 @@
+---
+// Hero story: a new video lands in Drafts, its caption fills in, three platforms are picked,
+// it drops into Thursday at the suggested time and the toast confirms. Loops while on screen.
+import MockFrame from '../mock/MockFrame.astro';
+import Cursor from '../mock/Cursor.astro';
+const day = (t1: string, t2: string) => `--t1:${t1};--t2:${t2}`;
+---
+<MockFrame label="Clipdeck’s week calendar. A new video, “Sourdough in 30 seconds”, arrives in Drafts, gets a caption, is set to post on TikTok, Reels and Shorts, and is scheduled into Thursday at 6 pm, the suggested best time."
+  sidebar app="Clipdeck" workspace="Crumb & Co. Bakery" user={{ name: 'Lena', role: 'Creator' }}
+  nav={[{ label: 'Calendar', icon: 'calendar' }, { label: 'Drafts', icon: 'file', count: 4 }, { label: 'Inbox', icon: 'message', count: 18 }, { label: 'Insights', icon: 'chart' }, { label: 'Library', icon: 'play' }]} active={0}
+  group={{ title: 'Accounts', items: ['TikTok', 'Instagram Reels', 'YouTube Shorts'] }}
+  data-story data-steps="1200,1400,1300,1300,1600" data-rest="2600">
+  <div class="cd-head"><strong>This week · 8–12 Dec</strong><span class="cd-seg"><span class="is-on">Week</span><span>Month</span></span></div>
+  <div class="cd-cal">
+    <div class="cd-day cd-day--drafts">
+      <div class="cd-day__h">Drafts<span class="mock-swap"><span data-until="4">2</span><span data-at="4">1</span></span></div>
+      <div class="cd-post cd-post--focus cd-leave" data-on="4">
+        <span class="cd-post__thumb"></span>
+        <span>Sourdough in 30s</span>
+        <span class="cd-cap" data-at="1" data-fx="type">Crumb shot at the end 👀 #sourdough</span>
+        <span class="cd-plats"><span class="cd-plat" data-on="3">TikTok</span><span class="cd-plat" data-on="3">Reels</span><span class="cd-plat" data-on="3">Shorts</span></span>
+      </div>
+      <div class="cd-post"><span class="cd-post__thumb" style={day('#c7e7ff', '#6aa8ff')}></span><span>Kitchen tour pt. 2</span></div>
+    </div>
+    <div class="cd-day"><div class="cd-day__h">Mon<span>8</span></div>
+      <div class="cd-post"><span class="cd-post__thumb" style={day('#d8f5c8', '#69c27a')}></span><span>Starter feeding</span><span class="cd-post__meta">09:00<span class="cd-dots"><i class="cd-dot cd-dot--tt"></i><i class="cd-dot cd-dot--ig"></i></span></span></div>
+    </div>
+    <div class="cd-day"><div class="cd-day__h">Tue<span>9</span></div>
+      <div class="cd-post"><span class="cd-post__thumb" style={day('#ffe0f0', '#f27bb3')}></span><span>Q&amp;A: flour</span><span class="cd-post__meta">18:30<span class="cd-dots"><i class="cd-dot cd-dot--tt"></i><i class="cd-dot cd-dot--yt"></i></span></span></div>
+      <div class="cd-post"><span class="cd-post__thumb" style={day('#fff0c2', '#f2b84b')}></span><span>Bake day vlog</span><span class="cd-post__meta">20:00<span class="cd-dots"><i class="cd-dot cd-dot--yt"></i></span></span></div>
+    </div>
+    <div class="cd-day"><div class="cd-day__h">Wed<span>10</span></div>
+      <div class="cd-post"><span class="cd-post__thumb" style={day('#e6dcff', '#9b7be8')}></span><span>Scoring patterns</span><span class="cd-post__meta">12:00<span class="cd-dots"><i class="cd-dot cd-dot--ig"></i></span></span></div>
+    </div>
+    <div class="cd-day cd-day--target" data-on="4"><div class="cd-day__h">Thu<span>11</span></div>
+      <span class="cd-best" data-at="3" data-fx="pop">Best time: 18:00</span>
+      <div class="cd-post cd-post--focus" data-at="4" data-fx="collapse"><span class="cd-post__thumb"></span><span>Sourdough in 30s</span><span class="cd-post__meta">18:00<span class="cd-dots"><i class="cd-dot cd-dot--tt"></i><i class="cd-dot cd-dot--ig"></i><i class="cd-dot cd-dot--yt"></i></span></span></div>
+    </div>
+    <div class="cd-day"><div class="cd-day__h">Fri<span>12</span></div>
+      <div class="cd-post"><span class="cd-post__thumb" style={day('#c7e7ff', '#6aa8ff')}></span><span>Weekend bake list</span><span class="cd-post__meta">17:00<span class="cd-dots"><i class="cd-dot cd-dot--tt"></i><i class="cd-dot cd-dot--ig"></i><i class="cd-dot cd-dot--yt"></i></span></span></div>
+    </div>
+  </div>
+  <div class="mock-toast" data-at="5" data-fx="drop"><span>Scheduled · <b>Thu 18:00</b> on TikTok, Reels and Shorts</span></div>
+  <Cursor slot="cursor" path="50,92;22,50;22,50;20,72;68,44;68,44" clicks="3" />
+</MockFrame>

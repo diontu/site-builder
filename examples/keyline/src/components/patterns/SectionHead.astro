@@ -1,0 +1,10 @@
+---
+// typeReveal: set by emphasis sections marked as a moment (impact expressive → lines, showcase → words).
+interface Props { id: string; kicker?: string; heading: string; sub?: string; center?: boolean; typeReveal?: 'lines' | 'words' }
+const { id, kicker, heading, sub, center = false, typeReveal } = Astro.props;
+---
+<div class:list={['section__head', center && 'section__head--center']} data-reveal>
+  {kicker && <span class="kicker">{kicker}</span>}
+  <h2 id={id} data-type-reveal={typeReveal} data-moment={typeReveal ? `type-${typeReveal}` : undefined}>{heading}</h2>
+  {sub && <p>{sub}</p>}
+</div>

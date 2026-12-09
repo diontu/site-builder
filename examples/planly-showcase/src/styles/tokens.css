@@ -1,0 +1,54 @@
+/* Planly tokens: friendly, clear. Brand blue #2B63FF with warm neutrals. */
+:root {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --weight-display: 750;
+  --tracking-display: -0.03em;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  --text-2xl: clamp(1.875rem, 1.3rem + 2vw, 2.75rem);
+  --text-3xl: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem);
+  --leading-tight: 1.05;
+  --leading-body: 1.55;
+
+  --color-bg: #f6f7fb;
+  --color-surface: #ffffff;
+  --color-sunken: #eceffa;
+  --color-ink: #15171f;
+  --color-muted: #4f5568;
+  --color-line: #dde1ee;
+  --color-primary: #2b63ff;
+  --color-primary-hover: #1d4fe0;
+  --color-on-primary: #ffffff;
+  --color-accent: #f08a5d;
+  --color-success: #1f8a55;
+  --color-inverse-bg: #12172b;
+  --color-inverse-ink: #f4f6fb;
+  --color-inverse-muted: #aeb5cc;
+
+  --mock-bg: #ffffff;
+  --mock-chrome: #f4f6fb;
+  --mock-line: #e3e7f2;
+  --mock-skel: #e8ebf5;
+  --mock-ink: #1b1e29;
+  --mock-muted: #7b8297;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --shadow-float: 0 1px 2px rgb(18 23 43 / 0.06), 0 24px 48px -20px rgb(18 23 43 / 0.28);
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem;
+  --space-6: 2rem; --space-7: 3rem; --space-8: 4.5rem; --space-9: 7rem;
+  --container: 1200px;
+  --container-narrow: 780px;
+  --header-h: 64px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 180ms;
+  --marquee-duration: 60s;
+}

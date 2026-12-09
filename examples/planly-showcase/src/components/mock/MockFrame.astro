@@ -1,0 +1,69 @@
+---
+// App frame for product mocks (permit: faux-app-frame). Flat, never tilted or glowing.
+// No browser bar. The sidebar is all or nothing (shared/mocks.md "Frame"):
+//   sidebar  → a full, detailed app sidebar. Use it when the mock shows a whole screen (the hero,
+//              a scene that needs "where am I": Slack channels, the app's own nav). It stays on every
+//              screen size; under 640 px it narrows to an icon rail, it never disappears.
+//   omitted  → no sidebar at all; the content takes the whole frame. Use it for one feature up close.
+import Icon from '../Icon.astro';
+
+type NavItem = string | { label: string; icon?: string; count?: string | number };
+interface Props {
+  label: string;
+  sidebar?: boolean;
+  app?: string;          // product or tool name shown at the top of the sidebar
+  mark?: string;         // 1–2 letters for the app mark (defaults to the first letter of app)
+  workspace?: string;    // team or workspace under the app name
+  nav?: NavItem[];
+  active?: number;
+  group?: { title: string; items: NavItem[]; active?: number };  // a second list: projects, channels…
+  user?: { name: string; role?: string; initials?: string };
+  [attr: `data-${string}`]: string | boolean | undefined;
+}
+const { label, sidebar = false, app = '', mark, workspace = '', nav = [], active = 0, group, user, ...rest } = Astro.props;
+const norm = (n: NavItem) => (typeof n === 'string' ? { label: n } : n);
+const initials = (s: string) => s.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+const isChannel = (l: string) => l.startsWith('#');
+---
+<div class:list={['mock mock-frame', sidebar ? 'mock-frame--side' : 'mock-frame--bare']} role="img" aria-label={label} {...rest}>
+  <div class="mock-frame__body" aria-hidden="true">
+    {sidebar && (
+      <div class="mock-side">
+        <div class="mock-side__app">
+          <span class="mock-side__mark">{mark ?? (app ? app[0] : '·')}</span>
+          <span class="mock-side__name"><b>{app}</b>{workspace && <small>{workspace}</small>}</span>
+        </div>
+        <div class="mock-side__search"><Icon name="search" size={13} /><span>Search</span><kbd>⌘K</kbd></div>
+        <div class="mock-side__list">
+          {nav.map(norm).map((n, i) => (
+            <span class:list={['mock-side__item', i === active && !(group && group.active !== undefined) && 'is-active']}>
+              {isChannel(n.label) ? <span class="mock-side__hash">#</span> : <Icon name={n.icon || 'layers'} size={15} />}
+              <span class="mock-side__label">{isChannel(n.label) ? n.label.slice(1).trim() : n.label}</span>
+              {n.count !== undefined && <span class="mock-side__count">{n.count}</span>}
+            </span>
+          ))}
+        </div>
+        {group && (
+          <div class="mock-side__list mock-side__list--group">
+            <span class="mock-side__title">{group.title}</span>
+            {group.items.map(norm).map((n, i) => (
+              <span class:list={['mock-side__item', i === group.active && 'is-active']}>
+                {isChannel(n.label) ? <span class="mock-side__hash">#</span> : <span class="mock-side__swatch" style={`--i:${i}`}></span>}
+                <span class="mock-side__label">{isChannel(n.label) ? n.label.slice(1).trim() : n.label}</span>
+                {n.count !== undefined && <span class="mock-side__count">{n.count}</span>}
+              </span>
+            ))}
+          </div>
+        )}
+        {user && (
+          <div class="mock-side__user">
+            <span class="mock-side__ava">{user.initials || initials(user.name)}</span>
+            <span class="mock-side__name"><b>{user.name}</b>{user.role && <small>{user.role}</small>}</span>
+          </div>
+        )}
+      </div>
+    )}
+    <div class="mock-main" data-scene><slot /></div>
+    <slot name="cursor" />
+  </div>
+</div>

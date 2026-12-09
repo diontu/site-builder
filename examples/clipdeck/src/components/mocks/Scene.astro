@@ -1,0 +1,47 @@
+---
+// Scroll-story steps, at stage size, inside the Clipdeck screen where each happens.
+import MockFrame from '../mock/MockFrame.astro';
+interface Props { kind: 'upload' | 'fit' | 'publish' }
+const { kind } = Astro.props;
+const s = {
+  upload: { active: 1, label: 'Drafts: a video uploaded from the phone, trimmed to 29 seconds, with a caption written from its audio.' },
+  fit: { active: 1, label: 'One video fitted to three apps: crop, caption length and cover frame set for TikTok, Reels and Shorts.' },
+  publish: { active: 0, label: 'Publishing: the video posted to TikTok and Reels, with Shorts processing and then posted.' },
+}[kind];
+---
+<MockFrame label={s.label} data-play data-steps={kind === 'publish' ? '700,700,900,700' : '600,700,700'}>
+  <div class="cd-scene" aria-hidden="true">
+    {kind === 'upload' && (
+      <div class="cd-draft">
+      <div class="cd-draft__media"><span class="cd-phone__screen"><span class="cd-phone__cap">0:29 · 1080×1920</span></span>
+        <span class="cd-trim"><i></i><b data-at="2" data-fx="grow"></b></span>
+        <span class="cd-trim__lab"><span>0:00</span><span data-at="2">0:06 – 0:35 kept</span><span>0:41</span></span></div>
+      <div class="cd-card">
+        <div class="cd-card__h">Sourdough in 30s.mov<span class="mock-swap"><span class="cd-chip" data-until="1">Uploading from phone</span><span class="cd-chip cd-chip--ok" data-at="1" data-fx="pop">Uploaded</span></span></div>
+        <div class="cd-meter"><i style="--w:100%" data-at="1" data-fx="grow"></i></div>
+        <div class="cd-kv" data-at="2"><span>Length</span><b>0:41 → trimmed to 0:29</b></div>
+        <div class="cd-type" data-at="3"><span data-at="3" data-fx="type">Thirty seconds, one loaf, zero kneading. Crumb shot at the end.</span> <em>#sourdough</em></div>
+        <div class="cd-kv"><span>Caption from</span><b>Audio · English</b></div>
+        <div class="cd-kv"><span>Suggested tags</span><b>#bread #baking #nokneadbread</b></div>
+        <div class="cd-kv"><span>Best time</span><b>Thu 18:00 · your viewers peak</b></div>
+      </div>
+      </div>
+    )}
+    {kind === 'fit' && (
+      <div class="cd-phones">
+        {[['TikTok', 'Caption 150 chars'], ['Reels', 'Cover: frame 0:12'], ['Shorts', 'Title added']].map(([p, d], i) => (
+          <span class="cd-phone" data-at={i + 1} data-fx="pop"><span class="cd-phone__screen"><span class="cd-phone__safe"></span><span class="cd-phone__cap">{d}</span></span>{p}</span>
+        ))}
+      </div>
+    )}
+    {kind === 'publish' && (
+      <div class="cd-stack">
+        <div class="cd-card__h cd-pubhead"><span><span class="cd-mini"></span>Sourdough in 30s</span><span class="cd-chip">Thu 11 Dec · 18:00</span></div>
+        <div class="cd-line"><span class="cd-dot cd-dot--tt"></span><b>TikTok</b><span class="mock-swap"><span class="cd-chip" data-until="1">Queued</span><span class="cd-chip cd-chip--ok" data-at="1" data-fx="pop">Posted 18:00</span></span></div>
+        <div class="cd-line"><span class="cd-dot cd-dot--ig"></span><b>Instagram Reels</b><span class="mock-swap"><span class="cd-chip" data-until="2">Queued</span><span class="cd-chip cd-chip--ok" data-at="2" data-fx="pop">Posted 18:00</span></span></div>
+        <div class="cd-line"><span class="cd-dot cd-dot--yt"></span><b>YouTube Shorts</b><span class="mock-swap"><span class="cd-chip" data-until="2">Queued</span><span class="cd-chip cd-chip--hot" data-at="2" data-until="4">Processing</span><span class="cd-chip cd-chip--ok" data-at="4" data-fx="pop">Posted 18:02</span></span></div>
+        <div class="cd-kv" data-at="4"><span>Next in queue</span><b>Weekend bake list · Fri 17:00</b></div>
+      </div>
+    )}
+  </div>
+</MockFrame>

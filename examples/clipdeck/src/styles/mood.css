@@ -1,0 +1,12 @@
+/* Mood: energetic (creators, consumer-facing, growth). Carbon "expressive" curves, quicker
+   staggers, a slight overshoot on hovers only (never on content), heavier display weight. */
+:root {
+  --ease: cubic-bezier(0.4, 0.14, 0.3, 1);        /* Carbon "expressive" standard */
+  --ease-out: cubic-bezier(0, 0, 0.3, 1);
+  --ease-hover: cubic-bezier(0.34, 1.56, 0.64, 1); /* overshoot: hover and press only */
+  --dur: 180ms;
+  --reveal-dur: 520ms; --reveal-y: 20px; --stagger: 55ms;
+  --hover-lift: 5px; --beat-scale: 0.85;
+  --radius-sm: 10px; --radius-md: 14px; --radius-lg: 22px;
+  --weight-display: 750; --tracking-display: -0.035em;
+}

@@ -1,0 +1,32 @@
+---
+// layout: "split" (classic family), "centered" (product-led family: centred copy, then one large
+// product mock across the container), or "stacked". Nothing here reveals on load (MOT-07).
+// Showcase impact + centered: the product mock grows to full size as the page scrolls (depth,
+// not spin; a backdrop panel moves, the product UI does not), with the finished state as fallback.
+import Button from '../Button.astro';
+import { atLeast } from '../../site';
+interface Link { label: string; href: string }
+interface Props { headline: string; sub: string; cta: Link; secondary?: Link; reassure?: string; layout?: 'split' | 'stacked' | 'centered'; id?: string }
+const { headline, sub, cta, secondary, reassure, layout = 'split', id = 'top' } = Astro.props;
+const unfold = layout === 'centered' && atLeast('showcase');
+---
+<section class:list={['hero', `hero--${layout}`]} id={id} data-pattern="hero" data-pillar="explain act" data-layout={layout} aria-labelledby="hero-h">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <h1 id="hero-h">{headline}</h1>
+      <p class="hero__sub">{sub}</p>
+      <div class="hero__cta">
+        <div class="cta-row">
+          <Button label={cta.label} href={cta.href} />
+          {secondary && <Button label={secondary.label} href={secondary.href} kind="secondary" />}
+        </div>
+        {reassure && <p class="reassure">{reassure}</p>}
+      </div>
+      {Astro.slots.has('trust') && <div class="hero__trust"><slot name="trust" /></div>}
+    </div>
+    <div class="hero__visual" data-moment={unfold ? 'hero-unfold' : undefined}>
+      {layout === 'centered' && <span class="hero__backdrop" aria-hidden="true"></span>}
+      <slot name="mock" />
+    </div>
+  </div>
+</section>

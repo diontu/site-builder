@@ -1,0 +1,40 @@
+---
+// Hero story: Maya requests read access to the production orders database for one hour, the
+// policy routes it to a database owner, Theo approves in Slack, the session runs recorded, and
+// access is removed when the hour ends. Loops while on screen.
+import MockFrame from '../mock/MockFrame.astro';
+---
+<MockFrame label="Keyline access request. Maya Chen asks for read-only access to the production orders database for one hour for incident INC-4821. The policy sends it to the database owners; Theo Park approves it in Slack. Maya’s session is recorded, and access is removed automatically when the hour ends."
+  sidebar app="Keyline" workspace="Production" user={{ name: 'Theo Park', role: 'Database owner' }}
+  nav={[{ label: 'Requests', icon: 'key', count: 3 }, { label: 'Sessions', icon: 'activity', count: 1 }, { label: 'Policies', icon: 'shield' }, { label: 'Reviews', icon: 'users' }, { label: 'Audit log', icon: 'list' }]} active={0}
+  group={{ title: 'Resources', items: ['orders-db', 'payments-api', 'k8s-prod'] }}
+  data-story data-steps="1200,1300,1300,1500,1500" data-rest="2800">
+  <div class="kl-head"><strong>Request ACR-2291</strong><span class="kl-mono">production · us-east-1</span></div>
+  <div class="kl-grid">
+    <div class="kl-card">
+      <div class="kl-card__h"><span><span class="kl-ava">MC</span> Maya Chen</span>
+        <span class="mock-swap"><span class="kl-chip kl-chip--wait" data-until="3">Waiting for approval</span><span class="kl-chip kl-chip--ok" data-at="3" data-until="4" data-fx="pop">Approved</span><span class="kl-chip kl-chip--live" data-at="4" data-until="5" data-fx="pop">Session live</span><span class="kl-chip kl-chip--off" data-at="5" data-fx="pop">Expired · access removed</span></span></div>
+      <div class="kl-kv"><span>Resource</span><b class="kl-mono">orders-db (PostgreSQL)</b></div>
+      <div class="kl-kv"><span>Access</span><b>Read-only</b></div>
+      <div class="kl-kv"><span>For</span><b>1 hour</b></div>
+      <div class="kl-kv"><span>Reason</span><b class="kl-mono">INC-4821 checkout totals wrong</b></div>
+      <div class="kl-kv" data-at="2" data-fx="drop"><span>Policy</span><b>prod-data: a database owner approves</b></div>
+      <div class="kl-term" data-at="4" data-fx="collapse">
+        <span><span class="p">maya@orders-db=&gt;</span> select id, total from orders where id = 88213;</span>
+        <span class="dim">(1 row)  · recorded</span>
+        <span class="mock-swap"><span class="kl-timer" data-until="5">59:41 left</span><span class="kl-timer" data-at="5">Session ended 15:42</span></span>
+      </div>
+    </div>
+    <div class="kl-card">
+      <div class="kl-card__h">Audit log<span class="kl-mono">ACR-2291</span></div>
+      <div class="kl-log">
+        <span data-at="1"><em>14:41:58</em>Requested by Maya Chen</span>
+        <span data-at="2"><em>14:41:58</em>Routed to db-owners (policy prod-data)</span>
+        <span data-at="3"><em>14:42:20</em>Approved by Theo Park in Slack</span>
+        <span data-at="4"><em>14:42:31</em>Session started · recording on</span>
+        <span data-at="5"><em>15:42:31</em>Access removed · 1 h limit</span>
+      </div>
+    </div>
+  </div>
+  <div class="mock-toast" data-at="3" data-until="4" data-fx="drop"><span class="kl-ava">TP</span><span>Theo Park approved in <b>#prod-access</b></span></div>
+</MockFrame>

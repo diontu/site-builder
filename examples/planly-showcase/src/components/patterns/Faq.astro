@@ -1,0 +1,16 @@
+---
+// Real questions only. <details> gives native disclosure; several can be open at once.
+import SectionHead from './SectionHead.astro';
+interface Item { q: string; a: string[] }
+interface Props { id?: string; heading: string; sub?: string; items: Item[] }
+const { id = 'faq', heading, sub, items } = Astro.props;
+const openAll = items.length <= 4;
+---
+<section class="section" id={id} data-pattern="faq" data-pillar="trust orient" aria-labelledby={`${id}-h`}>
+  <div class="container--narrow">
+    <SectionHead id={`${id}-h`} heading={heading} sub={sub} />
+    <div class="faq">
+      {items.map((it) => <details open={openAll}><summary>{it.q}</summary><div class="faq__answer">{it.a.map((p) => <p>{p}</p>)}</div></details>)}
+    </div>
+  </div>
+</section>

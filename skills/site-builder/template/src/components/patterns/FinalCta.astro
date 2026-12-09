@@ -1,0 +1,22 @@
+---
+// The closing ask, as an inset panel on the page background so it never runs into the footer.
+import Button from '../Button.astro';
+interface Link { label: string; href: string }
+interface Props { headline: string; text?: string; cta: Link; secondary?: Link; reassure?: string }
+const { headline, text, cta, secondary, reassure } = Astro.props;
+---
+<section class="final-wrap" id="start" data-pattern="final-cta" data-pillar="act" data-ask aria-labelledby="final-h">
+  <div class="container">
+    <div class="final" data-reveal>
+      <div>
+        <h2 id="final-h">{headline}</h2>
+        {text && <p class="final__text">{text}</p>}
+        {Astro.slots.has('trust') && <div class="final__trust"><slot name="trust" /></div>}
+      </div>
+      <div>
+        <div class="cta-row"><Button label={cta.label} href={cta.href} />{secondary && <Button label={secondary.label} href={secondary.href} kind="secondary" />}</div>
+        {reassure && <p class="reassure">{reassure}</p>}
+      </div>
+    </div>
+  </div>
+</section>

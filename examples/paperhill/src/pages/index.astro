@@ -1,0 +1,203 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/patterns/Nav.astro';
+import Hero from '../components/patterns/Hero.astro';
+import LogoBar from '../components/patterns/LogoBar.astro';
+import ScrollStory from '../components/patterns/ScrollStory.astro';
+import StoryScene from '../components/mocks/StoryScene.astro';
+import FeatureSwitcher from '../components/patterns/FeatureSwitcher.astro';
+import FeatureRows from '../components/patterns/FeatureRows.astro';
+import AlsoIncluded from '../components/patterns/AlsoIncluded.astro';
+import HowItWorks from '../components/patterns/HowItWorks.astro';
+import Integrations from '../components/patterns/Integrations.astro';
+import CaseStudy from '../components/patterns/CaseStudy.astro';
+import PartnerQuotes from '../components/patterns/PartnerQuotes.astro';
+import SecurityBadges from '../components/patterns/SecurityBadges.astro';
+import DemoBlock from '../components/patterns/DemoBlock.astro';
+import Faq from '../components/patterns/Faq.astro';
+import FinalCta from '../components/patterns/FinalCta.astro';
+import CtaQuote from '../components/patterns/CtaQuote.astro';
+import Footer from '../components/patterns/Footer.astro';
+import HeroQueue from '../components/mocks/HeroQueue.astro';
+import Micro from '../components/mocks/Micro.astro';
+import ApprovalPanel from '../components/mocks/ApprovalPanel.astro';
+import PayMock from '../components/mocks/PayMock.astro';
+
+const cta = { label: 'Book a 20-min demo', href: '#demo' };
+const reassure = 'We’ll walk through your own invoices. No commitment.';
+const mark = '<span class="pp-mark" aria-hidden="true"></span>';
+const security = [{ name: 'SOC 2 Type II', detail: 'Report dated Aug 2026' }, { name: 'GDPR', detail: 'DPA available' }, { name: 'EU or US hosting', detail: 'Your choice' }];
+const logos = [['Tidewell Logistics', 'tidewell'], ['Marrow & Co.', 'marrow'], ['Northgate Clinics', 'northgate'], ['Brightwater Foods', 'brightwater'], ['Calder Freight', 'calder'], ['Vantor Labs', 'vantor'],
+  ['Oxbow Hotels', 'oxbow'], ['Fernhill Schools', 'fernhill'], ['Quill Print', 'quill'], ['Redmere Energy', 'redmere'], ['Lindqvist Dental', 'lindqvist'], ['Saltmarsh Outdoor', 'saltmarsh']]
+  .map(([name, slug]) => ({ name, src: `/logos/${slug}.svg` }));
+---
+<Base
+  title="Paperhill: invoice approvals for finance teams"
+  description="Paperhill reads supplier invoices from your AP inbox, matches them to POs, routes them to the right approvers and syncs approved bills to your ERP. Book a 20-minute demo."
+  fonts="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+>
+  <Nav slot="header" brand="Paperhill" mark={mark}
+    links={[{ label: 'Capture', href: '#capture' }, { label: 'Approvals', href: '#approve' }, { label: 'Payments', href: '#pay' }, { label: 'Customers', href: '#case-study' }, { label: 'Pricing', href: '#demo' }]}
+    signIn={{ label: 'Sign in', href: '/login' }} cta={cta} />
+
+  <Hero
+    headline="Invoice approvals for finance teams, from inbox to ERP"
+    sub="Paperhill reads every invoice that lands in your AP inbox, matches it to the PO, sends it to the right approvers and syncs it to NetSuite, Xero or QuickBooks once it’s approved. For finance teams handling 300 to 10,000 invoices a month."
+    cta={cta} secondary={{ label: 'Watch the 3-min tour', href: '/tour' }} reassure={reassure}>
+    <SecurityBadges slot="trust" items={security} compact />
+    <HeroQueue slot="mock" />
+  </Hero>
+
+  <LogoBar label="Finance teams that approve invoices in Paperhill" logos={logos} />
+
+  <ScrollStory id="capture" cta={cta} reassure={reassure} kicker="Capture" heading="Every invoice arrives read, matched and checked" sub="What happens in the seconds after a supplier emails your AP inbox." tone="sunken"
+    steps={[
+      { label: 'Read', title: 'Every field read from the PDF', text: 'Forward your AP inbox to Paperhill. It reads the supplier, number, dates, totals and tax from PDFs and scans, and holds anything it isn’t sure of for a person to confirm.' },
+      { label: 'Match', title: 'Matched to the PO and the delivery', text: 'Two- and three-way matching against your POs and goods receipts, with tolerances you set per supplier.' },
+      { label: 'Check', title: 'Duplicates stopped before approval', text: 'An invoice that matches one already received, by number, amount or supplier, is flagged before anyone approves it.' },
+      { label: 'Tell', title: 'Suppliers see their own status', text: 'A supplier portal shows each invoice’s status and payment date, so suppliers stop emailing your team to ask.' },
+    ]}>
+    <StoryScene slot="step-1" kind="ocr" />
+    <StoryScene slot="step-2" kind="match" />
+    <StoryScene slot="step-3" kind="duplicate" />
+    <StoryScene slot="step-4" kind="portal" />
+  </ScrollStory>
+
+  <FeatureSwitcher id="approve" kicker="Approve" heading="The right people approve, wherever they are" sub="Set the rules once. Paperhill routes each invoice, reminds whoever is holding it up and keeps a record of every step."
+    cta={cta} reassure={reassure}
+    tabs={[
+      { label: 'Approval rules', title: 'Routing by amount, department and supplier', text: 'Small matched invoices approve themselves. Larger ones go to the budget owner, then the CFO.' },
+      { label: 'Approve anywhere', title: 'Approve from email, Slack or your phone', text: 'Approvers see the invoice, the PO match and the history in the message, and approve in one click.' },
+      { label: 'Delegation', title: 'Approvals don’t stop when someone is away', text: 'Set an out-of-office and approvals go to a named colleague for those dates.' },
+      { label: 'Escalations', title: 'Nothing waits more than a few days', text: 'Remind the approver after 3 days; send it to their manager after 5. You choose the timings.' },
+      { label: 'Comments', title: 'Questions stay on the invoice', text: 'Ask why a charge changed and attach the answer, so the next person sees it.' },
+      { label: 'Audit trail', title: 'A full record for your auditors', text: 'Every step is stamped with who and when, from the email arriving to the export to your ERP.' },
+    ]}>
+    <ApprovalPanel slot="panel-1" focus="rules" />
+    <ApprovalPanel slot="panel-2" focus="anywhere" />
+    <ApprovalPanel slot="panel-3" focus="delegate" />
+    <ApprovalPanel slot="panel-4" focus="escalate" />
+    <ApprovalPanel slot="panel-5" focus="comments" />
+    <ApprovalPanel slot="panel-6" focus="audit" />
+  </FeatureSwitcher>
+
+  <FeatureRows id="pay" cta={cta} reassure={reassure} kicker="Pay" heading="Approved invoices flow into your ERP and your payment runs" tone="sunken"
+    rows={[
+      { label: 'ERP sync', title: 'Bills land in your ERP already coded', text: 'Approved invoices export as bills with GL codes from the PO lines. Supplier records and payment status sync both ways with NetSuite, Xero, QuickBooks Online and Sage Intacct.' },
+      { label: 'Payment runs', title: 'Pay this week’s invoices in one run', text: 'Paperhill groups approved invoices by due date and currency into a run that one person signs off.' },
+      { label: 'Early-payment discounts', title: 'Take the discounts your suppliers already offer', text: 'Paperhill reads terms like “2/10 net 30” and puts invoices worth paying early at the top of the next run.' },
+    ]}>
+    <PayMock slot="row-1" kind="erp" />
+    <PayMock slot="row-2" kind="run" />
+    <PayMock slot="row-3" kind="discount" />
+  </FeatureRows>
+
+
+
+  <AlsoIncluded kicker="Also included" heading="Everything else a finance team asks about" sub="On every plan, at no extra cost."
+    groups={[
+      { job: 'Groups and growing teams', items: [
+        { icon: 'building', name: 'Multiple entities', detail: 'Separate rules, approvers and ERP books per company.' },
+        { icon: 'coins', name: 'Multi-currency', detail: 'Invoices in any currency, booked in each entity’s own.' },
+        { icon: 'users', name: 'Roles and permissions', detail: 'Decide who can view, code, approve and pay.' },
+      ] },
+      { job: 'Control and audit', items: [
+        { icon: 'shield', name: 'Approval limits', detail: 'Cap what each person can approve on their own.' },
+        { icon: 'chart', name: 'Budget check', detail: 'Approvers see what is left of the budget before they approve.' },
+        { icon: 'file', name: 'Audit export', detail: 'Every step of every invoice as one PDF for your auditors.' },
+      ] },
+      { job: 'IT and security', items: [
+        { icon: 'key', name: 'Single sign-on', detail: 'SAML with Okta, Microsoft Entra ID or Google.' },
+        { icon: 'refresh', name: 'User provisioning', detail: 'SCIM keeps approvers in step with your directory.' },
+        { icon: 'globe', name: 'EU or US hosting', detail: 'Pick where your data lives when you sign up.' },
+      ] },
+      { job: 'Data and reporting', items: [
+        { icon: 'code', name: 'API and webhooks', detail: 'Send invoice events to your own systems.' },
+        { icon: 'download', name: 'CSV export', detail: 'Any list, any filter, for your own analysis.' },
+        { icon: 'clock', name: 'Ageing report', detail: 'What is waiting, on whom, and for how long.' },
+      ] },
+    ]} />
+
+  <Integrations heading="Works with the systems you close the books in"
+    items={[
+      { name: 'NetSuite', does: 'Bills, GL codes, POs and suppliers, both ways' },
+      { name: 'Xero', does: 'Bills, tracking categories and payments' },
+      { name: 'QuickBooks Online', does: 'Bills, classes and payments' },
+      { name: 'Sage Intacct', does: 'Bills, dimensions and POs' },
+      { name: 'Slack', does: 'Approve and comment from a message' },
+      { name: 'Microsoft Teams', does: 'Approve and comment from a message' },
+    ]} more={{ label: 'API and webhooks documentation', href: '/docs/api' }} />
+
+  <HowItWorks emphasis moment layout="timeline" cta={cta} reassure={reassure} kicker="Setup" heading="Live in 14 days" sub="Our team does the setup with you, and your current process keeps running until you are ready to switch."
+    steps={[
+      { when: 'Day 1', title: 'Connect your ERP', text: 'We sync suppliers, GL codes and open POs. About an hour, with our team on the call.' },
+      { when: 'Days 2–5', title: 'Set your approval rules', text: 'We turn your current approval policy into rules together.' },
+      { when: 'Days 6–13', title: 'Run side by side', text: 'Paperhill reads and routes a copy of every invoice while your old process carries on, so you can check it on real invoices.' },
+      { when: 'Day 14', title: 'Forward your AP inbox', text: 'Point your AP address at Paperhill and switch off the old process.' },
+    ]}>
+    <Micro slot="step-1" kind="connect" />
+    <Micro slot="step-2" kind="rule" />
+    <Micro slot="step-4" kind="forward" />
+  </HowItWorks>
+
+
+  <PartnerQuotes id="customers" heading="From the teams who use it every day" tone="sunken" cta={cta} reassure={reassure}
+    quotes={[
+      { quote: 'Duplicate detection paid for the first year in its second month.', name: 'Ola Brandt', role: 'AP lead', company: 'Brightwater Foods' },
+      { quote: 'Our auditors asked for the approval trail and we sent a link. That was it.', name: 'Hannah Cole', role: 'Head of finance', company: 'Northgate Clinics' },
+      { quote: 'Suppliers stopped emailing to ask when they’ll be paid. They just look.', name: 'Dev Patel', role: 'Finance manager', company: 'Calder Freight' },
+      { quote: 'We were worried about moving off our spreadsheet mid-year. The switch took nine days.', name: 'Marta Lind', role: 'Controller', company: 'Lindqvist Dental' },
+      { quote: 'The Slack approvals are why our engineers actually approve on time.', name: 'Ben Okoro', role: 'VP Finance', company: 'Vantor Labs' },
+      { quote: 'Three entities, three sets of rules, one inbox. It finally makes sense.', name: 'Ruth Amsel', role: 'Group finance director', company: 'Oxbow Hotels' },
+      { quote: 'We take early-payment discounts now because we can actually see them.', name: 'Ian Farrow', role: 'CFO', company: 'Saltmarsh Outdoor' },
+    ]} />
+
+  <CaseStudy emphasis heading="Month-end close at a 2,800-invoice freight company" company="Tidewell Logistics"
+    person={{ name: 'Rachel Imbert', role: 'Financial controller' }}
+    result={{ value: '9 → 4 days', label: 'to close the month, January to June 2026, at 2,800 invoices a month' }}
+    challenge="Tidewell’s 2,800 monthly invoices came through one shared inbox. Approvals happened in email threads, and the team spent the first week of every close chasing sign-offs."
+    solution="They moved approvals to Paperhill with rules by depot and amount, and synced approved bills straight to NetSuite. Depot managers approve from their phones."
+    quote="I doubted the depot managers would use anything new. They approve from their phones on the yard now, and I haven’t chased a sign-off since March."
+    link={{ label: 'Read the full story', href: '/customers/tidewell' }} />
+
+  <SecurityBadges asSection heading="Built for your security review" items={[...security, { name: 'SSO (SAML)', detail: 'Okta, Entra ID, Google' }]} link={{ label: 'Read our security overview and request the SOC 2 report', href: '/security' }} />
+
+  <DemoBlock heading="See Paperhill with your own invoices" sub="Twenty minutes with someone who has run an AP team, not a script."
+    next={[
+      { title: 'Tell us a little about your AP process', text: 'Four fields. We read them before the call.' },
+      { title: 'We reply within one business day', text: 'With two or three times that suit you.' },
+      { title: 'A 20-minute call', text: 'We set up your approval rules live and run a few of your invoices through them.' },
+    ]}
+    fields={[
+      { name: 'name', label: 'Your name', autocomplete: 'name' },
+      { name: 'email', label: 'Work email', type: 'email', autocomplete: 'email' },
+      { name: 'company', label: 'Company', autocomplete: 'organization' },
+      { name: 'volume', label: 'Invoices a month', options: ['Under 300', '300 – 1,000', '1,000 – 5,000', 'Over 5,000'], hint: 'So we can show you the right pricing.' },
+    ]}
+    submit="Book a 20-min demo" action="/demo" email="sales@paperhill.com" responseTime="We reply within one business day."
+    price={{ from: 'From $450 a month', text: 'for up to 300 invoices a month, all features included. Volume pricing above that.' }}>
+    <div slot="trust" style="margin-top:var(--space-6)"><CtaQuote quote="I doubted the depot managers would use anything new. They approve from their phones on the yard now." name="Rachel Imbert" role="Financial controller" company="Tidewell Logistics" /></div>
+  </DemoBlock>
+
+  <Faq heading="Questions finance teams ask before a demo"
+    items={[
+      { q: 'How long does it take to set up?', a: ['About two weeks for most teams: an hour to connect your ERP, a session to set up approval rules, then a week of real invoices to check them.'] },
+      { q: 'What does it cost?', a: ['From $450 a month for up to 300 invoices, with every feature included. Above that, pricing goes by volume; we’ll give you a number on the call.'] },
+      { q: 'Do our approvers need a paid seat?', a: ['No. Approvers are free and unlimited. You pay for invoice volume, not people.'] },
+      { q: 'What if the invoice reading gets a field wrong?', a: ['Paperhill shows a confidence check on each field and holds anything it isn’t sure of for a person to confirm. It never posts an unconfirmed field to your ERP.'] },
+      { q: 'Can we leave, and take our data?', a: ['Yes. Contracts are yearly with no auto-renewal surprises, and you can export every invoice, approval and audit record as CSV and PDF at any time.'] },
+    ]} />
+
+  <FinalCta headline="Approve this month’s invoices in Paperhill" text="Most teams are live in 14 days." cta={cta} reassure={reassure}>
+    <CtaQuote slot="trust" quote="Our auditors asked for the approval trail and we sent a link. That was it." name="Hannah Cole" role="Head of finance" company="Northgate Clinics" />
+  </FinalCta>
+
+  <Footer slot="footer" brand="Paperhill" blurb="Invoice approvals for finance teams. Paperhill is a fictional company: an example page built with the site-builder skill (scroll story · calm · expressive)."
+    groups={[
+      { title: 'Product', links: [{ label: 'Capture', href: '#capture' }, { label: 'Approvals', href: '#approve' }, { label: 'Payments', href: '#pay' }, { label: 'Integrations', href: '#integrations' }] },
+      { title: 'Company', links: [{ label: 'About', href: '/about' }, { label: 'Customers', href: '#case-study' }, { label: 'Careers', href: '/careers' }] },
+      { title: 'Trust', links: [{ label: 'Security', href: '/security' }, { label: 'FAQ', href: '#faq' }, { label: 'API docs', href: '/docs/api' }] },
+    ]}
+    contact={{ email: 'sales@paperhill.com', phone: '+1 (415) 870 2216', address: '220 Montgomery St, San Francisco, CA' }}
+    legal={[{ label: 'Privacy', href: '/privacy' }, { label: 'Terms', href: '/terms' }, { label: 'DPA', href: '/dpa' }]} />
+</Base>

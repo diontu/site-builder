@@ -1,0 +1,5 @@
+---
+interface Props { text: string; href?: string; linkLabel?: string }
+const { text, href, linkLabel = 'Terms' } = Astro.props;
+---
+<p class="guarantee" data-inline="guarantee-line" data-pillar="trust">{text}{href && <> <a href={href}>{linkLabel}</a></>}</p>

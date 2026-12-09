@@ -1,0 +1,50 @@
+---
+// Sticky header. Desktop: brand left; links, Sign in and the CTA grouped right.
+// Mobile (≤ 860px): brand left; the CTA and a hamburger button right. The menu opens below the
+// header with a height animation (disclosure pattern: aria-expanded, Esc closes, focus returns).
+// The header stays on screen on mobile, so the CTA is always one tap away (no bottom bar).
+import Button from '../Button.astro';
+interface Link { label: string; href: string }
+interface Props { brand: string; mark?: string; links: Link[]; signIn?: Link; cta: Link }
+const { brand, mark, links, signIn, cta } = Astro.props;
+---
+<header class="nav" data-pattern="nav" data-pillar="orient act">
+  <div class="container nav__inner">
+    <a class="nav__brand" href="#main" aria-label={`${brand}, back to top`}>
+      {mark && <Fragment set:html={mark} />}<span>{brand}</span>
+    </a>
+    <nav aria-label="Main" class="nav__desktop">
+      <ul class="nav__links">{links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <div class="nav__end">
+      {signIn && <a class="nav__signin" href={signIn.href}>{signIn.label}</a>}
+      <Button label={cta.label} href={cta.href} size="sm" />
+      <button class="nav__burger" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+        <span class="nav__burger-box" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+  <div class="nav__menu" id="nav-menu" inert>
+    <div class="nav__menu-clip">
+      <nav aria-label="Main (mobile)" class="container nav__menu-inner">
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+        {signIn && <a href={signIn.href} class="nav__menu-signin">{signIn.label}</a>}
+      </nav>
+    </div>
+  </div>
+</header>
+<script>
+  const nav = document.querySelector<HTMLElement>('.nav')!;
+  const btn = nav.querySelector<HTMLButtonElement>('.nav__burger')!;
+  const menu = nav.querySelector<HTMLElement>('.nav__menu')!;
+  const set = (open: boolean, focusBack = false) => {
+    btn.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('is-open', open);
+    menu.inert = !open;
+    if (!open && focusBack) btn.focus();
+  };
+  btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) set(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) set(false, true); });
+  matchMedia('(min-width: 861px)').addEventListener('change', (e) => { if (e.matches) set(false); });
+</script>

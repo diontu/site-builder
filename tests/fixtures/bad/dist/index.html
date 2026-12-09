@@ -1,0 +1,36 @@
+<!doctype html>
+<html data-family="product-led" data-impact="standard">
+<head><meta charset="utf-8"><title>Astro</title>
+<style>
+.hero h1 { background: linear-gradient(90deg, #6366f1, #a855f7); background-clip: text; }
+.panel { backdrop-filter: blur(12px); }
+.sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; }
+.track { animation: marquee 20s linear infinite; }
+</style></head>
+<body>
+<header data-pattern="nav" data-pillar="orient act">
+  <nav><ul class="nav__links"><li><a href="#a">A</a></li><li><a href="#b">B</a></li><li><a href="#c">C</a></li><li><a href="#d">D</a></li><li><a href="#e">E</a></li><li><a href="#missing">F</a></li></ul></nav>
+  <a class="btn btn--primary" data-cta="primary" href="#a">Get started</a>
+</header>
+<main>
+  <section id="a" data-pattern="hero" data-pillar="explain act">
+    <h1 data-reveal>Supercharge your workflow ✨</h1>
+    <div class="mock" role="img" aria-label="Dashboard"><span>Chart</span></div>
+    <p>Whether you're a startup or an enterprise, we help you unlock seamless collaboration. Trusted by 10,000+ teams.</p>
+    <a class="btn btn--secondary" data-cta="primary" href="#b">Learn more</a>
+  </section>
+  <section id="b"><h2>Why choose us</h2></section>
+  <section id="c" data-pattern="logo-bar" data-pillar="trust"><div data-marquee><ul class="marquee__track marquee__track--reverse"><li class="logo-mark"><span class="logo-mark__word">Acme</span></li><li class="logo-mark">Logoipsum</li></ul></div></section>
+  <section data-pattern="stat-strip" data-pillar="explain trust"><p>3</p></section>
+  <section id="d" data-pattern="feature-rows" data-pillar="explain trust act"><div class="rows rows--alternate"><article class="row"></article><article class="row"></article><article class="row"></article><article class="row"></article></div></section>
+  <section data-pattern="stat-strip" data-pillar="trust" data-emphasis><h2 data-moment="type-lines" data-type-reveal="lines">1</h2></section>
+  <section data-pattern="case-study" data-pillar="trust" data-emphasis><p>2</p></section>
+  <section data-pattern="how-it-works" data-pillar="explain" data-emphasis>
+    <div class="mock" role="img" aria-label="Loop" data-story data-steps="900,900"><span data-at="4">x</span><span data-cursor data-path="1,1"></span></div>
+    <div class="mock" role="img" aria-label="No steps" data-play></div>
+  </section>
+  <section id="e" data-pattern="final-cta" data-pillar="act"><h2>Ready to transform your business?</h2><a href="#">Click</a></section>
+</main>
+<div class="sticky-cta" data-inline="sticky-cta"><a href="#a">Get started</a></div>
+<footer data-pattern="footer" data-pillar="orient"><a href="/about">About</a></footer>
+</body></html>

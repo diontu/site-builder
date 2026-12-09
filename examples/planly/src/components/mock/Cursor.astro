@@ -1,0 +1,9 @@
+---
+// The pointer in a hero story (shared/motion.md). Hero only: anywhere else it is a gimmick (MOT-05).
+// path: one "x,y" point (percent of the mock) per beat, starting at beat 0. clicks: beats that click.
+interface Props { path: string; clicks?: string }
+const { path, clicks = '' } = Astro.props;
+---
+<span class="mock-cursor" data-cursor data-path={path} data-clicks={clicks} aria-hidden="true">
+  <svg width="18" height="20" viewBox="0 0 18 20"><path d="M1.5 1.5v15.2l4.1-3.9 2.6 5.9 2.9-1.3-2.6-5.8 5.7-.4z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+</span>

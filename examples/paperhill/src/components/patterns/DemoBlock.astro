@@ -1,0 +1,30 @@
+---
+// Sales-led Act section. 3–5 fields, what happens next, an email alternative, a compact price.
+import SectionHead from './SectionHead.astro';
+interface Field { name: string; label: string; type?: string; autocomplete?: string; optional?: boolean; hint?: string; options?: string[] }
+interface Props { id?: string; heading: string; sub?: string; next: { title: string; text: string }[]; fields: Field[]; submit: string; action: string; email: string; responseTime: string; price?: { from: string; text: string } }
+const { id = 'demo', heading, sub, next, fields, submit, action, email, responseTime, price } = Astro.props;
+---
+<section class="section section--sunken" id={id} data-pattern="demo-block" data-pillar="act" data-ask aria-labelledby={`${id}-h`}>
+  <div class="container demo">
+    <div>
+      <SectionHead id={`${id}-h`} heading={heading} sub={sub} />
+      <ol class="demo__next">{next.map((n) => <li><div><strong>{n.title}</strong><span>{n.text}</span></div></li>)}</ol>
+      {price && <p class="demo__price"><strong>{price.from}</strong><br />{price.text}</p>}
+      <slot name="trust" />
+    </div>
+    <form class="form" action={action} method="post">
+      {fields.map((f) => (
+        <div class="field">
+          <label for={`${id}-${f.name}`}>{f.label}{f.optional && <small> (optional)</small>}</label>
+          {f.options
+            ? <select id={`${id}-${f.name}`} name={f.name} required={!f.optional}>{f.options.map((o) => <option>{o}</option>)}</select>
+            : <input id={`${id}-${f.name}`} name={f.name} type={f.type ?? 'text'} autocomplete={f.autocomplete} required={!f.optional} />}
+          {f.hint && <span class="field__hint">{f.hint}</span>}
+        </div>
+      ))}
+      <button class="btn btn--primary" type="submit" data-cta="primary">{submit}</button>
+      <p class="form__alt">{responseTime} Prefer email? <a href={`mailto:${email}`}>{email}</a></p>
+    </form>
+  </div>
+</section>

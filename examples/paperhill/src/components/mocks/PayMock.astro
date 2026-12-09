@@ -1,0 +1,38 @@
+---
+import MockZoom from '../mock/MockZoom.astro';
+interface Props { kind: 'erp' | 'run' | 'discount' }
+const { kind } = Astro.props;
+const labels = {
+  erp: 'NetSuite sync: approved invoices exported as bills with GL codes, and supplier records synced both ways, last sync 2 minutes ago.',
+  run: 'A payment run for Friday: 38 approved invoices totalling $186,420.55 across two currencies, signed off in one step.',
+  discount: 'Early-payment discount: paying Brightwater Foods by 20 Nov saves 2%, $312.40.',
+};
+const steps = { erp: '400,400,400,400,700', run: '450,450,450,700,900,700', discount: '700,800,700' }[kind];
+---
+<MockZoom label={labels[kind]} data-play data-steps={steps}>
+  {kind === 'erp' && (
+    <div class="pp-card">
+      <div class="pp-card__head"><b>NetSuite</b><span class="mock-swap"><span class="pp-chip" data-until="5">Syncing…</span><span class="pp-chip pp-chip--ok" data-at="5" data-fx="pop">Synced just now</span></span></div>
+      {[['Bills exported', '1,284 this month'], ['GL codes', 'Mapped from PO lines'], ['Suppliers', 'Two-way sync'], ['Payments', 'Marked paid in NetSuite']].map(([k, v], i) => <div class="pp-kv"><span>{k}</span><b data-at={i + 1} data-fx="type">{v}</b></div>)}
+    </div>
+  )}
+  {kind === 'run' && (
+    <div class="pp-card">
+      <div class="pp-card__head"><b>Payment run · Fri 28 Nov</b><span class="mock-swap"><span class="pp-chip" data-until="5">Needs sign-off</span><span class="pp-chip pp-chip--ok" data-at="5" data-fx="pop">Signed off</span></span></div>
+      <div class="pp-kv" data-at="1"><span>Invoices</span><b>38</b></div>
+      <div class="pp-kv" data-at="2"><span>USD</span><b class="pp-num">$171,904.10</b></div>
+      <div class="pp-kv" data-at="3"><span>EUR</span><b class="pp-num">€13,380.00</b></div>
+      <div class="pp-kv pp-kv--total" data-at="4"><span>Total (USD)</span><b class="pp-num">$186,420.55</b></div>
+      <span class="mock-swap" style="align-self:flex-start"><span class="pp-approve" data-until="6" data-on="5">Sign off run</span><span class="pp-muted" data-at="6">Scheduled with your bank for Friday</span></span>
+    </div>
+  )}
+  {kind === 'discount' && (
+    <div class="pp-card">
+      <div class="pp-card__head"><b>Brightwater Foods · INV-5531</b><span class="pp-num">$15,620.00</span></div>
+      <div class="pp-offer" data-at="1" data-fx="pop"><b>Pay by 20 Nov, save 2%</b><span class="pp-num">−$312.40</span></div>
+      <div class="pp-kv"><span>Terms</span><b>2/10 net 30</b></div>
+      <div class="pp-kv"><span>Discounts taken this quarter</span><b class="pp-num mock-swap"><span data-until="2">$8,602.26</span><span data-at="2" data-fx="drop">$8,914.66</span></b></div>
+      <div class="pp-kv" data-at="3"><span>Added to</span><b>Friday’s payment run</b></div>
+    </div>
+  )}
+</MockZoom>

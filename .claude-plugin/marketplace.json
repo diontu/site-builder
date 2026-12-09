@@ -1,0 +1,15 @@
+{
+  "name": "site-builder",
+  "owner": {
+    "name": "diontu"
+  },
+  "description": "A Claude Code plugin that builds conversion-focused SaaS landing pages from a research-backed pattern library.",
+  "plugins": [
+    {
+      "name": "site-builder",
+      "source": "./",
+      "description": "Build conversion-focused SaaS landing pages from research-backed patterns, with HTML product mocks and a linter.",
+      "version": "0.1.0"
+    }
+  ]
+}

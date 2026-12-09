@@ -1,0 +1,61 @@
+---
+// Scroll-story steps at stage size, each in the screen where it really happens:
+// the request is made in Slack, approved in Slack, run as a Keyline session, then audited.
+import MockFrame from '../mock/MockFrame.astro';
+interface Props { kind: 'request' | 'approve' | 'session' | 'audit' }
+const { kind } = Astro.props;
+const s = {
+  request: { title: 'Slack · #prod-access', slack: true, active: 0, steps: '700,800,700', label: 'In Slack, Maya types /access orders-db read 1h INC-4821 and Keyline files request ACR-2291.' },
+  approve: { title: 'Slack · #prod-access', slack: true, active: 0, steps: '700,800,700', label: 'Theo Park, a database owner, gets the request in Slack with the reason and the policy, and approves it.' },
+  session: { title: 'keyline.dev / Sessions', slack: false, active: 1, steps: '600,700,700,700', label: 'Maya’s live session on orders-db: each query recorded, with 41 minutes left.' },
+  audit: { title: 'keyline.dev / Audit log', slack: false, active: 4, steps: '500,500,700', label: 'The audit record for ACR-2291: who asked, who approved, what ran, when access ended, ready to export for SOC 2 evidence.' },
+}[kind];
+---
+<MockFrame label={s.label} sidebar={s.slack} app="Slack" workspace="Harbinger Bank" user={{ name: kind === 'approve' ? 'Theo Park' : 'Maya Chen', role: kind === 'approve' ? 'Database owner' : 'On call' }}
+  nav={[{ label: 'Threads', icon: 'message' }, { label: 'Mentions', icon: 'at', count: 1 }]} group={{ title: 'Channels', items: ['# prod-access', '# incidents', '# deploys', '# eng-oncall'], active: 0 }} data-play data-steps={s.steps}>
+  <div class:list={['kl-scene', s.slack && 'kl-scene--slack']} aria-hidden="true">
+    {s.slack && (<>
+      <div class="kl-chan"><b># prod-access</b><span>Ask for production access here · 38 members</span></div>
+      <div class="kl-day"><span>Today</span></div>
+      <div class="kl-msg"><span class="kl-ava kl-ava--b">DS</span><div><b>Dev Shah</b> <small>14:12</small><p>Session on <span class="kl-mono">payments-api</span> ended, thanks Theo</p></div></div>
+      <div class="kl-msg"><span class="kl-ava">K</span><div><b>Keyline</b> <small>14:12</small><p>Access for Dev Shah on <span class="kl-mono">payments-api</span> removed · 15 min · 4 commands recorded</p></div></div>
+    </>)}
+    {kind === 'request' && (<>
+      <div class="kl-row"><span class="kl-ava">MC</span><span class="kl-mono" data-at="1" data-fx="type">/access orders-db read 1h INC-4821</span><span></span></div>
+      <div class="kl-slack" data-at="2" data-fx="slide"><span class="kl-ava">K</span><div class="kl-slack__body"><b>Keyline</b><span>Request <span class="kl-mono">ACR-2291</span> filed: read-only on <b>orders-db</b> for 1 hour.</span><span class="kl-mono" data-at="3">Policy prod-data → waiting for a database owner</span></div></div>
+    </>)}
+    {kind === 'approve' && (
+      <div class="kl-slack"><span class="kl-ava">K</span><div class="kl-slack__body">
+        <b>Maya Chen asks for read-only on orders-db · 1 h</b>
+        <div class="kl-kv"><span>Reason</span><b class="kl-mono">INC-4821 checkout totals wrong</b></div>
+        <div class="kl-kv"><span>Her last 30 days</span><b>2 requests, both read-only</b></div>
+        <div class="kl-btns"><span class="kl-btn kl-btn--go" data-on="2">Approve</span><span class="kl-btn">Approve for 15 min</span><span class="kl-btn">Deny</span></div>
+        <span class="kl-chip kl-chip--ok" data-at="3" data-fx="pop" style="align-self:flex-start">Approved by Theo Park · 14:42</span>
+      </div></div>
+    )}
+    {kind === 'session' && (<>
+      <div class="kl-row"><b class="kl-mono">orders-db · maya</b><span class="kl-chip kl-chip--live">Recording</span><span class="kl-timer mock-swap"><span data-until="4">59:12 left</span><span data-at="4">41:05 left</span></span></div>
+      <div class="kl-term">
+        <span data-at="1"><span class="p">maya@orders-db=&gt;</span> select id, total from orders where id = 88213;</span>
+        <span class="dim" data-at="1">(1 row)</span>
+        <span data-at="2"><span class="p">maya@orders-db=&gt;</span> select * from coupons where order_id = 88213;</span>
+        <span class="dim" data-at="2">(0 rows)</span>
+        <span data-at="3"><span class="p">maya@orders-db=&gt;</span> update orders set total = 0;</span>
+        <span data-at="3" style="color:#ffb4a8">ERROR: permission denied (read-only grant)</span>
+      </div>
+    </>)}
+    {s.slack && <div class="kl-compose"><span>Message #prod-access</span><span class="kl-mono">/access</span></div>}
+    {kind === 'audit' && (<>
+      <div class="kl-card">
+        <div class="kl-card__h">ACR-2291<span class="kl-chip kl-chip--off">Closed</span></div>
+        <div class="kl-log">
+          <span data-at="1"><em>14:41:58</em>Requested by Maya Chen · INC-4821</span>
+          <span data-at="1"><em>14:42:20</em>Approved by Theo Park</span>
+          <span data-at="2"><em>14:42:31</em>Session · 3 queries · 1 denied</span>
+          <span data-at="2"><em>15:42:31</em>Access removed</span>
+        </div>
+      </div>
+      <div class="kl-row" data-at="3"><span>Evidence pack</span><span class="kl-mono">SOC 2 CC6.1 · CC6.3</span><span class="kl-chip kl-chip--ok">Exported</span></div>
+    </>)}
+  </div>
+</MockFrame>

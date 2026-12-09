@@ -1,0 +1,39 @@
+---
+// Feature-row mocks for performance: a slow trace, web vitals, uptime and cron monitors.
+import MockZoom from '../mock/MockZoom.astro';
+interface Props { kind: 'trace' | 'vitals' | 'monitors' }
+const { kind } = Astro.props;
+const labels = {
+  trace: 'A trace of POST /checkout taking 2.4 seconds; one database query takes 1.9 seconds of it.',
+  vitals: 'Web vitals for the checkout page: LCP 2.1 s good, INP 280 ms needs improvement, CLS 0.04 good.',
+  monitors: 'Uptime for the last 30 days with one 4-minute outage, and a nightly cron job that missed its 02:00 run.',
+};
+const steps = { trace: '400,400,400,800', vitals: '500,500,700', monitors: '700,900' }[kind];
+---
+<MockZoom label={labels[kind]} data-play data-steps={steps}>
+  {kind === 'trace' && (
+    <div class="tw-card"><div class="tw-card__h">POST /checkout<span class="tw-chip tw-chip--new" data-at="4" data-fx="pop">2.4 s · slow</span></div>
+      <div class="tw-water">
+        {[['http.server', 0, 100, ''], ['auth.verify', 2, 6, ''], ['db.query orders', 10, 79, 'slow'], ['stripe.charge', 90, 9, '']].map(([n, l, w, c], i) => (
+          <div class:list={['tw-span', c]} data-at={i + 1}><span class="tw-mono">{n}</span><span class="tw-span__bar"><i style={`--l:${l}%;--w:${w}%`} data-at={i + 1} data-fx="grow"></i></span></div>
+        ))}
+      </div>
+      <div class="tw-row" data-at="4"><span class="tw-mono">SELECT * FROM orders WHERE customer_id = $1</span><span class="tw-chip">no index</span></div>
+    </div>
+  )}
+  {kind === 'vitals' && (
+    <div class="tw-card"><div class="tw-card__h">/checkout · real users<span class="tw-chip">last 7 days</span></div>
+      <div class="tw-vital" data-at="1"><b>LCP</b><span class="tw-track"><i style="--w:62%" data-at="1" data-fx="grow"></i></span><span class="tw-mono">2.1 s</span></div>
+      <div class="tw-vital warn" data-at="2"><b>INP</b><span class="tw-track"><i style="--w:84%" data-at="2" data-fx="grow"></i></span><span class="tw-mono">280 ms</span></div>
+      <div class="tw-vital" data-at="2"><b>CLS</b><span class="tw-track"><i style="--w:30%" data-at="2" data-fx="grow"></i></span><span class="tw-mono">0.04</span></div>
+      <div class="tw-row" data-at="3"><span class="tw-chip tw-chip--lime">Fix first</span><span>INP: “Apply coupon” handler blocks for 190 ms</span></div>
+    </div>
+  )}
+  {kind === 'monitors' && (
+    <div class="tw-card"><div class="tw-card__h">api.shop.example · uptime<span class="tw-mono">99.99%</span></div>
+      <div class="tw-uptime">{Array.from({ length: 30 }, (_, i) => <i class:list={[i === 17 && 'miss']}></i>)}</div>
+      <div class="tw-row" data-at="1"><span>Outage 17 Nov · 4 min</span><span class="tw-chip tw-chip--ok">Resolved</span></div>
+      <div class="tw-row" data-at="2" data-fx="slide"><span class="tw-mono">cron: nightly-invoices</span><span class="tw-chip tw-chip--new">Missed 02:00 run</span></div>
+    </div>
+  )}
+</MockZoom>

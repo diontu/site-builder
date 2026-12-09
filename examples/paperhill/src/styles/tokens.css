@@ -1,0 +1,54 @@
+/* Paperhill tokens: calm, precise. Deep green on paper neutrals; small radius; mono for figures. */
+:root {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --weight-display: 600;
+  --tracking-display: -0.025em;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.25rem + 1.9vw, 2.625rem);
+  --text-3xl: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  --leading-tight: 1.08;
+  --leading-body: 1.55;
+
+  --color-bg: #f8f6f0;
+  --color-surface: #fffdf8;
+  --color-sunken: #efece3;
+  --color-ink: #1a1f1c;
+  --color-muted: #545b56;
+  --color-line: #ddd8cc;
+  --color-primary: #145c43;
+  --color-primary-hover: #0e4733;
+  --color-on-primary: #ffffff;
+  --color-accent: #c7861c;
+  --color-success: #1d7a4a;
+  --color-inverse-bg: #13241d;
+  --color-inverse-ink: #f3f1ea;
+  --color-inverse-muted: #a9b5ae;
+
+  --mock-bg: #ffffff;
+  --mock-chrome: #f5f4ef;
+  --mock-line: #e4e1d7;
+  --mock-skel: #ebe8df;
+  --mock-ink: #1d221f;
+  --mock-muted: #747c76;
+
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --shadow-float: 0 1px 2px rgb(19 36 29 / 0.06), 0 20px 40px -18px rgb(19 36 29 / 0.25);
+
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.5rem;
+  --space-6: 2rem; --space-7: 3rem; --space-8: 4.5rem; --space-9: 6.5rem;
+  --container: 1200px;
+  --container-narrow: 780px;
+  --header-h: 64px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 160ms;
+  --marquee-duration: 70s;
+}

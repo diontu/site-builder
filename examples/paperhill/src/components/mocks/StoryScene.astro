@@ -1,0 +1,20 @@
+---
+// One scroll-story step at stage size: the step's small mock inside the screen where it really
+// happens (mocks.md "frame and highlight tell the truth"). The portal is the supplier's own view.
+import MockFrame from '../mock/MockFrame.astro';
+import Micro from './Micro.astro';
+interface Props { kind: 'ocr' | 'match' | 'duplicate' | 'portal' }
+const { kind } = Astro.props;
+const scene = {
+  ocr: { active: 0, title: 'Paperhill · Inbox', label: 'The Paperhill inbox reading a forwarded PDF invoice from Calder Freight: supplier, number, date, total and tax filled in and ticked', head: 'INV-20931 · Calder Freight Ltd', sub: 'Forwarded to ap@yourco.paperhill.com · 09:14' },
+  match: { active: 1, title: 'Paperhill · Matching', label: 'Three-way match for INV-20931: invoice, PO 7781 and the goods receipt agree on quantity, unit price and total', head: 'INV-20931 against PO 7781', sub: 'Tolerance for Calder Freight: 2%' },
+  duplicate: { active: 0, title: 'Paperhill · Inbox', label: 'A possible duplicate flagged in the inbox: QP-1187 from Quill Print was already received and approved', head: 'QP-1187 · Quill Print', sub: 'Received 12 Nov · $2,416.50' },
+  portal: { active: -1, title: 'Brightwater Foods · Supplier portal', label: 'The supplier portal as a supplier sees it: invoice INV-20931 approved and paid on 28 November', head: 'Supplier portal', sub: 'Signed in as Calder Freight Ltd' },
+}[kind];
+---
+<MockFrame label={scene.label}>
+  <div class="pp-scene">
+    <div class="pp-scene__head"><b>{scene.head}</b><span>{scene.sub}</span></div>
+    <Micro kind={kind} />
+  </div>
+</MockFrame>

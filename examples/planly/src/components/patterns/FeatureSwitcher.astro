@@ -1,0 +1,75 @@
+---
+// 7–12 features in ≤ 6 tabs; WAI-ARIA tabs on desktop, a stacked list on mobile. No auto-advance.
+// Panels share one grid cell, so switching crossfades with no height jump; a sliding indicator
+// follows the selected tab; each panel's [data-play] mock replays when its tab is chosen.
+import SectionHead from './SectionHead.astro';
+import { atLeast } from '../../site';
+import SectionCta from './SectionCta.astro';
+import { numbered } from './_slots';
+interface Tab { label: string; title: string; text: string }
+interface Props { id: string; kicker?: string; heading: string; sub?: string; tabs: Tab[]; tone?: 'plain' | 'sunken'; emphasis?: boolean; moment?: boolean; cta?: { label: string; href: string }; reassure?: string }
+const { id, kicker, heading, sub, tabs, tone = 'plain', emphasis = false, moment = false, cta, reassure } = Astro.props;
+const panels = await numbered(Astro.slots, 'panel', tabs.length);
+---
+<section class:list={['section', emphasis ? 'section--emphasis' : tone === 'sunken' && 'section--sunken']} id={id} data-emphasis={emphasis || undefined} data-pattern="feature-switcher" data-pillar="explain" aria-labelledby={`${id}-h`}>
+  <div class="container">
+    <SectionHead id={`${id}-h`} kicker={kicker} heading={heading} sub={sub} typeReveal={moment && emphasis && atLeast("expressive") ? (atLeast("showcase") ? "words" : "lines") : undefined} />
+    <div class="switcher" data-switcher data-reveal>
+      <div class="switcher__tabs" role="tablist" aria-label={heading} aria-orientation="vertical">
+        <span class="switcher__ind" aria-hidden="true"></span>
+        {tabs.map((t, i) => (
+          <button class="switcher__tab" role="tab" type="button" id={`${id}-tab-${i}`} aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`${id}-panel-${i}`} tabindex={i === 0 ? 0 : -1}>
+            <span class="switcher__tab-label">{t.label}</span>
+            <span class="switcher__tab-text">{t.text}</span>
+          </button>
+        ))}
+      </div>
+      <div class="switcher__stage">
+        {tabs.map((t, i) => (
+          <div class="switcher__panel" role="tabpanel" id={`${id}-panel-${i}`} aria-labelledby={`${id}-tab-${i}`} tabindex="0" data-off={i !== 0 || undefined}>
+            <div class="switcher__panel-head"><h3>{t.title}</h3><p>{t.text}</p></div>
+            <Fragment set:html={panels[i] ?? ''} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+  <div class="container"><SectionCta cta={cta} reassure={reassure} /></div>
+</section>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-switcher]')) {
+    const list = root.querySelector<HTMLElement>('[role="tablist"]')!;
+    const ind = root.querySelector<HTMLElement>('.switcher__ind')!;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panel = (t: HTMLElement) => document.getElementById(t.getAttribute('aria-controls')!)!;
+    let current = 0;
+    const place = () => {
+      const t = tabs[current];
+      ind.style.transform = `translateY(${t.offsetTop}px)`;
+      ind.style.height = `${t.offsetHeight}px`;
+    };
+    // Tab positions are final as soon as one is chosen (its text opens without a height animation),
+    // so placing once is enough; the observer covers font loading and resizes.
+    new ResizeObserver(place).observe(list);
+    const select = (i: number, focus = true) => {
+      if (i === current) { if (focus) tabs[i].focus(); return; }
+      tabs.forEach((t, j) => {
+        const on = i === j;
+        t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+        panel(t).toggleAttribute('data-off', !on);
+      });
+      current = i; place();
+      panel(tabs[i]).dispatchEvent(new Event('motion:replay', { bubbles: true }));
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i, false));
+      t.addEventListener('keydown', (e) => {
+        const k = e.key, n = tabs.length;
+        const to = k === 'ArrowDown' || k === 'ArrowRight' ? (i + 1) % n : k === 'ArrowUp' || k === 'ArrowLeft' ? (i - 1 + n) % n : k === 'Home' ? 0 : k === 'End' ? n - 1 : -1;
+        if (to >= 0) { e.preventDefault(); select(to); }
+      });
+    });
+    place();
+  }
+</script>

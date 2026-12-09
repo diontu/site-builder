@@ -1,0 +1,18 @@
+---
+import SectionHead from './SectionHead.astro';
+import { numbered } from './_slots';
+interface Case { audience: string; job: string; example: string }
+interface Props { id?: string; heading: string; sub?: string; cases: Case[] }
+const { id = 'who-its-for', heading, sub, cases } = Astro.props;
+const mocks = await numbered(Astro.slots, 'case', cases.length);
+---
+<section class="section" id={id} data-pattern="use-cases" data-pillar="explain" aria-labelledby={`${id}-h`}>
+  <div class="container">
+    <SectionHead id={`${id}-h`} heading={heading} sub={sub} />
+    <ul class="cases" data-reveal-group>
+      {cases.map((c, i) => (
+        <li class="tile"><h3>{c.audience}</h3><p><strong>{c.job}</strong></p><p>{c.example}</p>{mocks[i] && <div class="tile__visual" set:html={mocks[i]} />}</li>
+      ))}
+    </ul>
+  </div>
+</section>

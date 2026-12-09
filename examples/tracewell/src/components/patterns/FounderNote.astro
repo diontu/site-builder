@@ -1,0 +1,11 @@
+---
+interface Props { id?: string; heading: string; name: string; role: string; photo?: string; paragraphs: string[] }
+const { id = 'founder', heading, name, role, photo, paragraphs } = Astro.props;
+const initials = name.split(' ').map((p) => p[0]).join('').slice(0, 2);
+---
+<section class="section" id={id} data-pattern="founder-note" data-pillar="trust" aria-labelledby={`${id}-h`}>
+  <div class="container--narrow founder">
+    {photo ? <img class="avatar avatar--lg" src={photo} alt={name} /> : <span class="avatar avatar--lg" aria-hidden="true">{initials}</span>}
+    <div><h2 id={`${id}-h`} style="font-size:var(--text-xl);margin-bottom:var(--space-4)">{heading}</h2>{paragraphs.map((p) => <p>{p}</p>)}<p class="founder__sign">{name}, {role}</p></div>
+  </div>
+</section>

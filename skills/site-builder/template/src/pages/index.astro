@@ -1,0 +1,37 @@
+---
+// Starter page: the default SaaS order from patterns/archetype-saas.md, every fact a [[NEEDS:]].
+// The skill replaces this file for each site.
+import Base from '../layouts/Base.astro';
+import Nav from '../components/patterns/Nav.astro';
+import Hero from '../components/patterns/Hero.astro';
+import LogoBar from '../components/patterns/LogoBar.astro';
+import FeatureRows from '../components/patterns/FeatureRows.astro';
+import PartnerQuotes from '../components/patterns/PartnerQuotes.astro';
+import Pricing from '../components/patterns/Pricing.astro';
+import GuaranteeLine from '../components/patterns/GuaranteeLine.astro';
+import Faq from '../components/patterns/Faq.astro';
+import FinalCta from '../components/patterns/FinalCta.astro';
+import CtaQuote from '../components/patterns/CtaQuote.astro';
+import Footer from '../components/patterns/Footer.astro';
+import MockFrame from '../components/mock/MockFrame.astro';
+import Skel from '../components/mock/Skel.astro';
+
+const cta = { label: '[[NEEDS: primary CTA label]]', href: '#pricing' };
+---
+<Base title="[[NEEDS: product]] — [[NEEDS: what it is]]" description="[[NEEDS: one-sentence description]]">
+  <Nav slot="header" brand="[[NEEDS: product]]" links={[{ label: 'Product', href: '#features' }, { label: 'Pricing', href: '#pricing' }, { label: 'FAQ', href: '#faq' }]} cta={cta} />
+  <Hero headline="[[NEEDS: what it does, for whom]]" sub="[[NEEDS: how it works or how it differs]]" cta={cta} reassure="[[NEEDS: reassurance line]]">
+    <MockFrame slot="mock" label="[[NEEDS: what the hero mock shows]]" sidebar app="[[NEEDS: product]]" workspace="[[NEEDS: sample workspace]]" nav={[{ label: '[[NEEDS: screen]]', icon: 'home' }]} user={{ name: '[[NEEDS: person in the story]]' }}><Skel w="40%" lg /></MockFrame>
+  </Hero>
+  <LogoBar label="Used by teams at" logos={[{ name: '[[NEEDS: customer logos]]' }]} />
+  <FeatureRows id="features" heading="[[NEEDS: job 1 heading]]" rows={[{ title: '[[NEEDS: feature]]', text: '[[NEEDS: detail]]' }]} />
+  <PartnerQuotes heading="[[NEEDS: quotes heading]]" quotes={[{ quote: '[[NEEDS: quote]]', name: '[[NEEDS: name]]', role: '[[NEEDS: role]]', company: '[[NEEDS: company]]' }]} />
+  <Pricing heading="[[NEEDS: pricing heading]]" plans={[{ name: '[[NEEDS: plan]]', for: '[[NEEDS: who it is for]]', monthly: '[[NEEDS: price]]', features: ['[[NEEDS: features]]'], cta }]}>
+    <GuaranteeLine text="[[NEEDS: refund/cancellation policy]]" />
+  </Pricing>
+  <Faq heading="Questions before you buy" items={[{ q: '[[NEEDS: real question]]', a: ['[[NEEDS: answer]]'] }]} />
+  <FinalCta headline="[[NEEDS: restated outcome]]" cta={cta} reassure="[[NEEDS: reassurance line]]">
+    <CtaQuote slot="trust" quote="[[NEEDS: quote]]" name="[[NEEDS: name]]" role="[[NEEDS: role]]" company="[[NEEDS: company]]" />
+  </FinalCta>
+  <Footer slot="footer" brand="[[NEEDS: product]]" blurb="[[NEEDS: one line]]" groups={[{ title: 'Product', links: [{ label: 'Features', href: '#features' }, { label: 'Pricing', href: '#pricing' }, { label: 'FAQ', href: '#faq' }] }]} contact={{ email: '[[NEEDS: contact email]]' }} legal={[{ label: 'Privacy', href: '/privacy' }, { label: 'Terms', href: '/terms' }]} />
+</Base>
