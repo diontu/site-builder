@@ -10,6 +10,12 @@
       "source": "./",
       "description": "Build conversion-focused SaaS landing pages from research-backed patterns, with HTML product mocks and a linter.",
       "version": "0.1.0"
+    },
+    {
+      "name": "site-builder-lite",
+      "source": "./plugins/site-builder-lite",
+      "description": "Instructions-only edition: the same patterns and rules, no template or scripts.",
+      "version": "0.1.0"
     }
   ]
 }

@@ -28,6 +28,9 @@ In Claude Code:
 /plugin install site-builder --marketplace diontu/site-builder
 ```
 
+An instructions-only edition with no scripts, `site-builder-lite`, is in
+`plugins/site-builder-lite/` (install it the same way with that name).
+
 Then ask for a landing page for your SaaS product, or run the skill by name: `/site-builder`.
 Needs Node 18+ and Python 3.9+; the browser checks use Chrome when it is installed, otherwise
 `npx playwright install chromium`.

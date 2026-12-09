@@ -1,0 +1,10 @@
+{
+  "name": "site-builder-lite",
+  "version": "0.1.0",
+  "description": "Instructions-only edition of site-builder: builds conversion-focused SaaS landing pages from a research-backed pattern library. Every section has a job (Explain, Trust, Act or Orient), product visuals are HTML mocks, nothing is invented, and a written checklist covers the first screen, one primary action, trust before every ask and AI tells.",
+  "author": { "name": "diontu" },
+  "homepage": "https://github.com/diontu/site-builder",
+  "repository": "https://github.com/diontu/site-builder",
+  "license": "MIT",
+  "keywords": ["website", "landing-page", "saas", "conversion", "patterns", "agent-skills"]
+}
