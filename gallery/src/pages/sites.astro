@@ -1,0 +1,27 @@
+---
+import Gallery from '../layouts/Gallery.astro';
+import { sites, components, u, dials } from '../lib/catalog';
+const uses = (id: string) => components.filter((c) => c.instances.some((i) => i.site === id) && c.kind !== 'mock').length;
+const modes: Record<string, string> = { 'self-serve': 'Self-serve trial', 'sales-led': 'Sales-led demo', both: 'Trial and sales' };
+---
+<Gallery title="Example sites · site-builder" current="sites">
+  <header class="intro intro--short">
+    <p class="eyebrow">Example sites</p>
+    <h1>Six pages the skill built</h1>
+    <p class="lede">Each one is a fictional product, built from the same components with different dials: the page’s <b>family</b> (its shape), its <b>mood</b> (motion, shape and type) and its <b>impact</b> (how far the effects go). Open one to scroll the whole page.</p>
+  </header>
+  <ul class="sites">
+    {sites.map((s) => (
+      <li class="site">
+        <a href={u(`sites/${s.id}/index.html`)}>
+          <span class="site__shot"><img src={u(`shots/site--${s.id}.jpg`)} alt="" loading="lazy" width="1280" height="900" /></span>
+          <span class="site__body">
+            <strong>{s.name}</strong>
+            <span class="card__text">{s.title}</span>
+            <span class="chips"><span class="chip">{modes[s.mode] ?? s.mode}</span><span class="chip chip--quiet">{dials(s)}</span><span class="chip chip--quiet">{uses(s.id)} components</span></span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Gallery>

@@ -1,0 +1,40 @@
+---
+import Gallery from '../layouts/Gallery.astro';
+import { groups, components, totals, u, repoUrl } from '../lib/catalog';
+const byId = Object.fromEntries(components.map((c) => [c.id, c]));
+---
+<Gallery title="site-builder · Component gallery" current="home">
+  <header class="intro">
+    <p class="eyebrow">site-builder for Claude Code</p>
+    <h1>The components behind every site-builder page</h1>
+    <p class="lede">The site-builder skill builds SaaS landing pages from a fixed set of components. Here each one is shown raw: the template’s own code and default look, with placeholder text that says what goes in each slot and grey blocks where the product screens go. The pictures are taken from the real components every time the gallery is built, so they always match the code.</p>
+    <dl class="facts">
+      <div><dt>{totals.components}</dt><dd>components</dd></div>
+      <div><dt>{totals.variants}</dt><dd>variants</dd></div>
+    </dl>
+    <p class="intro__links"><a class="btn" href={u('sites/')}>See the example sites</a><a class="btn btn--quiet" href={`${repoUrl}#install`}>Install the plugin</a></p>
+  </header>
+
+  {groups.map((g) => (
+    <section class="group" id={g.id} aria-labelledby={`${g.id}-h`}>
+      <div class="group__head"><h2 id={`${g.id}-h`}>{g.title}</h2><p>{g.blurb}</p></div>
+      <ul class="cards">
+        {g.ids.map((id) => byId[id]).map((c) => {
+          const first = c.variants[0];
+          return (
+            <li class="card">
+              <a href={u(`c/${c.id}/`)}>
+                <span class:list={['card__shot', first && first.h / first.w < 0.625 && 'is-short']}>{first && <img src={u(`shots/${first.file}`)} alt="" loading="lazy" width={first.w} height={first.h} />}</span>
+                <span class="card__body">
+                  <strong>{c.name}</strong>
+                  <span class="card__text">{c.purpose}</span>
+                  <span class="card__meta">{c.variants.length === 1 ? '1 variant' : `${c.variants.length} variants`}</span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+</Gallery>

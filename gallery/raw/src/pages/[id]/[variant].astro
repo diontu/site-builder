@@ -1,0 +1,216 @@
+---
+// One template component, one variant, placeholder content, the template's default tokens
+// (tokens.css + the calm mood). Text in the page says what belongs in each slot.
+import { stories } from '../../stories';
+import { setDials } from '../../dials';
+import Base from '@t/layouts/Base.astro';
+import Nav from '@t/components/patterns/Nav.astro';
+import Footer from '@t/components/patterns/Footer.astro';
+import Hero from '@t/components/patterns/Hero.astro';
+import FeatureRows from '@t/components/patterns/FeatureRows.astro';
+import FeatureGrid from '@t/components/patterns/FeatureGrid.astro';
+import FeatureSwitcher from '@t/components/patterns/FeatureSwitcher.astro';
+import ScrollStory from '@t/components/patterns/ScrollStory.astro';
+import HowItWorks from '@t/components/patterns/HowItWorks.astro';
+import UseCases from '@t/components/patterns/UseCases.astro';
+import Integrations from '@t/components/patterns/Integrations.astro';
+import AlsoIncluded from '@t/components/patterns/AlsoIncluded.astro';
+import LogoBar from '@t/components/patterns/LogoBar.astro';
+import PartnerQuotes from '@t/components/patterns/PartnerQuotes.astro';
+import CaseStudy from '@t/components/patterns/CaseStudy.astro';
+import FounderNote from '@t/components/patterns/FounderNote.astro';
+import Faq from '@t/components/patterns/Faq.astro';
+import Pricing from '@t/components/patterns/Pricing.astro';
+import GuaranteeLine from '@t/components/patterns/GuaranteeLine.astro';
+import DemoBlock from '@t/components/patterns/DemoBlock.astro';
+import FinalCta from '@t/components/patterns/FinalCta.astro';
+import StatStrip from '@t/components/patterns/StatStrip.astro';
+import CtaQuote from '@t/components/patterns/CtaQuote.astro';
+import SecurityBadges from '@t/components/patterns/SecurityBadges.astro';
+import InlineRating from '@t/components/patterns/InlineRating.astro';
+import Button from '@t/components/Button.astro';
+import Icon from '@t/components/Icon.astro';
+import iconSrc from '@t/components/Icon.astro?raw';
+import Ph from '../../Ph.astro';
+
+export function getStaticPaths() {
+  return stories.map((s) => ({ params: { id: s.id, variant: s.variant }, props: { s } }));
+}
+const { s } = Astro.props;
+setDials({ impact: s.impact, family: s.id === 'hero' && s.variant === 'centered' ? 'product-led' : 'classic' });
+const is = (id: string, variant = 'default') => s.id === id && s.variant === variant;
+
+// Placeholder copy: each string says what goes there, at a realistic length.
+const cta = { label: 'Primary action', href: '#' };
+const secondary = { label: 'Secondary action', href: '#' };
+const reassure = 'Reassurance line: no card needed, cancel any time.';
+const feature = (n: number) => ({ title: `Feature ${n}: what it does for the buyer`, text: 'One or two sentences on how it works, in plain words, with one concrete detail.' });
+const quote = (n: number) => ({ quote: `Customer quote ${n}: one specific result, in the customer’s own words.`, name: `Customer Name`, role: 'Role', company: `Company ${n}` });
+const step = (n: number) => ({ label: `Step ${n}`, title: `Step ${n}: what happens`, text: 'One or two sentences on this step and what the person sees.' });
+const security = [{ name: 'Certification', detail: 'Report date' }, { name: 'Regulation', detail: 'What is available' }, { name: 'Hosting', detail: 'Where data lives' }];
+const icons = [...iconSrc.matchAll(/^  ([a-z0-9]+):/gm)].map((m) => m[1]);
+const wrap = 'section section--tight';
+---
+<Base title={`${s.id} · ${s.label}`} description="Raw template component with placeholder content.">
+  <div data-story={`${s.id}--${s.variant}`}>
+    {is('nav') && <Nav brand="Product" links={[{ label: 'Product', href: '#' }, { label: 'Customers', href: '#' }, { label: 'Pricing', href: '#' }, { label: 'FAQ', href: '#' }]} signIn={{ label: 'Sign in', href: '#' }} cta={cta} />}
+
+    {is('footer') && (
+      <Footer brand="Product" blurb="One line on what the product is and who it is for."
+        groups={[
+          { title: 'Product', links: [{ label: 'Features', href: '#' }, { label: 'Integrations', href: '#' }, { label: 'Pricing', href: '#' }] },
+          { title: 'Company', links: [{ label: 'About', href: '#' }, { label: 'Customers', href: '#' }, { label: 'Careers', href: '#' }] },
+          { title: 'Help', links: [{ label: 'FAQ', href: '#' }, { label: 'Help center', href: '#' }, { label: 'Status', href: '#' }] },
+        ]}
+        contact={{ email: 'hello@example.com', phone: '+1 000 000 0000', address: 'Street, City' }}
+        legal={[{ label: 'Privacy', href: '#' }, { label: 'Terms', href: '#' }]} />
+    )}
+
+    {s.id === 'hero' && (
+      <Hero layout={s.variant as 'split' | 'centered' | 'stacked'} headline="Headline: what the product does, for whom"
+        sub="Subhead: one or two sentences on how it works or how it differs, and who it is for."
+        cta={cta} secondary={secondary} reassure={reassure}>
+        <CtaQuote slot="trust" {...quote(1)} />
+        <Ph slot="mock" kind="screen" label="Placeholder for the hero product screen" />
+      </Hero>
+    )}
+
+    {s.id === 'feature-rows' && (
+      <FeatureRows id="rows" kicker="Kicker" heading="Section heading: the job these features do" sub="Optional subhead with one more line of context."
+        alternate={s.variant === 'aligned' ? false : undefined} emphasis={s.variant === 'emphasis'}
+        rows={(s.variant === 'aligned' ? [1, 2, 3, 4] : [1, 2, 3]).map((n) => ({ label: `Label ${n}`, ...feature(n), bullets: n === 1 ? ['A specific detail', 'Another specific detail'] : undefined }))}
+        cta={cta} reassure={reassure}>
+        <Ph slot="row-1" kind="zoom" /><Ph slot="row-2" kind="zoom" /><Ph slot="row-3" kind="zoom" /><Ph slot="row-4" kind="zoom" />
+      </FeatureRows>
+    )}
+
+    {s.id === 'feature-grid' && (
+      <FeatureGrid id="grid" kicker="Kicker" heading="Section heading: peer features of similar weight" sub="Optional subhead."
+        columns={s.variant === 'two' ? 2 : 3}
+        items={(s.variant === 'two' ? [1, 2, 3, 4] : s.variant === 'bento' ? [1, 2, 3, 4] : [1, 2, 3, 4, 5, 6]).map((n) => ({ ...feature(n), size: s.variant === 'bento' && n === 1 ? 'lg' as const : undefined }))}>
+        <Ph slot="card-1" kind="tile" /><Ph slot="card-2" kind="tile" /><Ph slot="card-3" kind="tile" /><Ph slot="card-4" kind="tile" /><Ph slot="card-5" kind="tile" /><Ph slot="card-6" kind="tile" />
+      </FeatureGrid>
+    )}
+
+    {is('feature-switcher') && (
+      <FeatureSwitcher id="switcher" kicker="Kicker" heading="Section heading: one job, several features" sub="Optional subhead."
+        tabs={[1, 2, 3, 4].map((n) => ({ label: `Tab ${n}`, ...feature(n) }))}>
+        <Ph slot="panel-1" kind="panel" /><Ph slot="panel-2" kind="panel" /><Ph slot="panel-3" kind="panel" /><Ph slot="panel-4" kind="panel" />
+      </FeatureSwitcher>
+    )}
+
+    {s.id === 'scroll-story' && (
+      <ScrollStory id="story" kicker="Kicker" heading="Section heading: the sequence, from start to result" sub="Optional subhead." tone="sunken"
+        steps={[1, 2, 3, 4].map(step)}>
+        <Ph slot="step-1" kind="panel" /><Ph slot="step-2" kind="panel" /><Ph slot="step-3" kind="panel" /><Ph slot="step-4" kind="panel" />
+      </ScrollStory>
+    )}
+
+    {s.id === 'how-it-works' && (
+      <HowItWorks layout={s.variant as 'steps' | 'timeline'} kicker="Kicker" heading="Section heading: from sign-up to first result" sub="Optional subhead."
+        steps={[1, 2, 3, 4].map((n) => ({ ...step(n), when: s.variant === 'timeline' ? ['Day 1', 'Days 2–3', 'Days 4–5', 'Day 6 on'][n - 1] : undefined }))}
+        note="Optional note under the steps." />
+    )}
+
+    {is('use-cases') && (
+      <UseCases heading="Section heading: who it is for" sub="Optional subhead."
+        cases={[1, 2, 3].map((n) => ({ audience: `For audience ${n}`, job: 'The specific job this audience does with the product.', example: 'One concrete example: a named customer and what they do.' }))}>
+        <Ph slot="case-1" kind="tile" /><Ph slot="case-2" kind="tile" /><Ph slot="case-3" kind="tile" />
+      </UseCases>
+    )}
+
+    {is('integrations') && (
+      <Integrations heading="Section heading: works with the tools you use" sub="Optional subhead."
+        items={[1, 2, 3, 4, 5, 6].map((n) => ({ name: `Tool ${n}`, does: 'What the integration does, both ways', href: n < 3 ? '#' : undefined }))}
+        more={{ label: 'All integrations', href: '#' }} />
+    )}
+
+    {is('also-included') && (
+      <AlsoIncluded kicker="Also included" heading="Section heading: everything else it does" sub="Optional subhead."
+        groups={[['Job one', 'building', 'users', 'coins'], ['Job two', 'shield', 'chart', 'file'], ['Job three', 'key', 'refresh', 'globe']].map(([job, ...ic]) => ({
+          job, items: ic.map((icon, i) => ({ icon, name: `Feature ${i + 1}`, detail: 'One line on what it does.' })),
+        }))} />
+    )}
+
+    {s.id === 'logo-bar' && (
+      <LogoBar label="Label: who uses it" logos={Array.from({ length: s.variant === 'marquee' ? 12 : 6 }, (_, i) => ({ name: `Logo ${i + 1}` }))} />
+    )}
+
+    {s.id === 'partner-quotes' && (
+      <PartnerQuotes heading="Section heading: what changed for customers" sub="Optional subhead." tone="sunken"
+        quotes={Array.from({ length: { grid: 2, carousel: 4, marquee: 6 }[s.variant as 'grid'] }, (_, i) => quote(i + 1))} />
+    )}
+
+    {s.id === 'case-study' && (
+      <CaseStudy heading="Section heading: the customer’s result, in one line" company="Customer company" emphasis={s.variant === 'emphasis'}
+        person={{ name: 'Person Name', role: 'Role' }}
+        result={{ value: '0 → 0', label: 'What the number measures, the period and the scale' }}
+        challenge="Challenge: what the customer was dealing with before, in two or three sentences."
+        solution="Solution: what they changed with the product, in two or three sentences."
+        quote="Quote: the person’s own words about the result."
+        link={{ label: 'Read the full story', href: '#' }} />
+    )}
+
+    {is('founder-note') && (
+      <FounderNote heading="Heading: why we built it" name="Founder Name" role="Role"
+        paragraphs={['First paragraph: the founder’s own words on the problem they saw and why it matters to them.', 'Second paragraph: what the product does about it, and how to reach them.']} />
+    )}
+
+    {is('faq') && (
+      <Faq heading="Section heading: questions before you buy"
+        items={[1, 2, 3, 4, 5].map((n) => ({ q: `Real question ${n} a buyer asks before signing up?`, a: ['A direct answer in one or two sentences, with the specific limit, price or policy.'] }))} />
+    )}
+
+    {is('pricing') && (
+      <Pricing kicker="Pricing" heading="Section heading: how pricing works" sub="Optional subhead: what every plan includes."
+        plans={[
+          { name: 'Plan one', for: 'Who it is for', monthly: '$00', annual: '$00', annualBilled: '$000 billed yearly', period: 'per person / month', features: ['Feature', 'Feature', 'Feature', 'Limit'], cta: { label: 'Plan action', href: '#', kind: 'secondary' as const } },
+          { name: 'Plan two', for: 'Who it is for', monthly: '$00', annual: '$00', annualBilled: '$000 billed yearly', period: 'per person / month', plus: 'Everything in Plan one, plus:', features: ['Feature', 'Feature', 'Feature', 'Feature'], cta, recommended: 'Recommended label' },
+          { name: 'Plan three', for: 'Who it is for', monthly: '$00', annual: '$00', annualBilled: '$000 billed yearly', period: 'per person / month', plus: 'Everything in Plan two, plus:', features: ['Feature', 'Feature', 'Feature', 'Feature'], cta: { label: 'Plan action', href: '#', kind: 'secondary' as const } },
+        ]}>
+        <GuaranteeLine text="Guarantee line: the trial, refund or cancellation policy in one sentence." href="#" linkLabel="Terms" />
+      </Pricing>
+    )}
+
+    {is('demo-block') && (
+      <DemoBlock heading="Section heading: what the demo shows" sub="Optional subhead: who runs the call."
+        next={[{ title: 'What happens first', text: 'One line.' }, { title: 'What happens next', text: 'One line.' }, { title: 'What the call covers', text: 'One line.' }]}
+        fields={[{ name: 'name', label: 'Your name', autocomplete: 'name' }, { name: 'email', label: 'Work email', type: 'email', autocomplete: 'email' }, { name: 'company', label: 'Company', autocomplete: 'organization' }, { name: 'size', label: 'Qualifying question', options: ['Option', 'Option', 'Option'], hint: 'Why you ask it.' }]}
+        submit="Primary action" action="#" email="sales@example.com" responseTime="When you reply."
+        price={{ from: 'From $000 a month', text: 'what that includes.' }} />
+    )}
+
+    {is('final-cta') && (
+      <FinalCta headline="Closing headline: the outcome, restated" text="Optional line: how fast they get started." cta={cta} secondary={secondary} reassure={reassure}>
+        <CtaQuote slot="trust" {...quote(1)} />
+      </FinalCta>
+    )}
+
+    {is('stat-strip') && (
+      <StatStrip heading="Heading: where the numbers come from" stats={[{ value: '00%', label: 'What it measures' }, { value: '0.0 h', label: 'What it measures' }, { value: '0,000', label: 'What it measures' }]} note="Source: who measured it, how, and when." />
+    )}
+
+    {is('cta-quote') && <section class={wrap}><div class="container" style="display:grid;gap:var(--space-5);justify-items:start"><Button {...cta} /><CtaQuote {...quote(1)} /></div></section>}
+    {is('guarantee-line') && <section class={wrap}><div class="container" style="display:grid;gap:var(--space-4);justify-items:start"><Button {...cta} /><GuaranteeLine text="Guarantee line: the trial, refund or cancellation policy in one sentence." href="#" linkLabel="Terms" /></div></section>}
+    {is('security-badges', 'compact') && <section class={wrap}><div class="container" style="display:grid;gap:var(--space-4);justify-items:start"><Button {...cta} /><SecurityBadges items={security} compact /></div></section>}
+    {is('security-badges', 'section') && <SecurityBadges asSection heading="Heading: security" items={[...security, { name: 'Sign-in', detail: 'SSO providers' }]} link={{ label: 'Link to the security page', href: '#' }} />}
+    {is('inline-rating') && <section class={wrap}><div class="container" style="display:grid;gap:var(--space-4);justify-items:start"><Button {...cta} /><InlineRating platform="Review site" rating="0.0" count={0} href="#" asOf="date" /></div></section>}
+
+    {is('mock-frame-sidebar') && <section class={wrap}><div class="container"><Ph kind="screen" /></div></section>}
+    {is('mock-frame-bare') && <section class={wrap}><div class="container" style="max-width:640px"><Ph kind="panel" /></div></section>}
+    {is('mock-zoom') && <section class={wrap}><div class="container" style="max-width:640px"><Ph kind="zoom" /></div></section>}
+
+    {is('button') && (
+      <section class={wrap}><div class="container" style="display:flex;flex-wrap:wrap;gap:var(--space-4);align-items:center">
+        <Button label="Primary" href="#" /><Button label="Secondary" href="#" kind="secondary" /><Button label="Primary, small" href="#" size="sm" /><Button label="Secondary, small" href="#" kind="secondary" size="sm" />
+      </div></section>
+    )}
+    {is('icon') && (
+      <section class={wrap}><div class="container">
+        <ul style="list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--space-3)">
+          {icons.map((name) => <li style="display:grid;justify-items:center;gap:var(--space-2);padding:var(--space-4) var(--space-2);border:1px solid var(--color-line);border-radius:var(--radius-md);background:var(--color-surface);font-size:var(--text-xs);color:var(--color-muted)"><Icon name={name} size={22} /><span>{name}</span></li>)}
+        </ul>
+      </div></section>
+    )}
+  </div>
+</Base>

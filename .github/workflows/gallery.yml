@@ -1,0 +1,47 @@
+name: gallery
+# Builds the component gallery (gallery/) and publishes it to GitHub Pages.
+# Every screenshot is taken from the example sites in this run, so the gallery always matches the code.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: examples/planly/package-lock.json
+      # One install, shared by every example, the raw component pages and the gallery (same Astro version).
+      - run: npm ci
+        working-directory: examples/planly
+      - run: |
+          for d in examples/*/ gallery/raw/ gallery/; do
+            [ -e "$d/node_modules" ] || ln -s "$PWD/examples/planly/node_modules" "$d/node_modules"
+          done
+      - run: npx playwright install --with-deps chromium
+        working-directory: gallery
+      - run: node scripts/build.mjs
+        working-directory: gallery
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: gallery/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

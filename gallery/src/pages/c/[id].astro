@@ -1,0 +1,163 @@
+---
+import Gallery from '../../layouts/Gallery.astro';
+import { components, groups, siteById, moods, u, dials, repoUrl } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  return components.map((c, i) => ({ params: { id: c.id }, props: { c, prev: components[i - 1], next: components[i + 1] } }));
+}
+const { c, prev, next } = Astro.props;
+const group = groups.find((g) => g.id === c.group)!;
+const Guidance = c.Guidance;
+const kinds: Record<string, string> = { section: 'Section', inline: 'Inline piece', mock: 'Product mock', part: 'Building block' };
+const many = c.variants.length > 1;
+const v0 = c.variants[0];
+const cap = (t: string) => t[0].toUpperCase() + t.slice(1);
+---
+<Gallery title={`${c.name} · site-builder components`} description={c.purpose} current={c.id}>
+  <header class="head">
+    <p class="eyebrow"><a href={u(`#${group.id}`)}>{group.title}</a>{c.group !== 'inline' && ` · ${kinds[c.kind]}`}</p>
+    <h1>{c.name}</h1>
+    <p class="lede">{c.purpose}</p>
+    {c.use && <p class="use"><b>When to use it.</b> {c.use}</p>}
+    {c.pillars.length > 0 && <p class="chips">{c.pillars.map((p: string) => <span class="chip">{cap(p)}</span>)}</p>}
+  </header>
+
+  <section class="block" aria-labelledby="live-h">
+    <div class="block__head">
+      <h2 id="live-h">Preview</h2>
+      <p>The template’s component with placeholder content and default styling. Try another screen size or mood.</p>
+    </div>
+    <div class="live" data-live={JSON.stringify({ moods, variants: c.variants.map((v) => ({ page: v.page, note: v.note ?? '' })) })}>
+      <div class="live__bar">
+        {many ? (
+          <div class="seg" role="group" aria-label="Variant">
+            {c.variants.map((v, k) => <button type="button" class="seg__btn" data-pick={k} aria-pressed={k === 0 ? 'true' : 'false'}>{v.label}</button>)}
+          </div>
+        ) : <span></span>}
+        <div class="live__tools">
+          <div class="seg" role="group" aria-label="Screen size">
+            <button type="button" class="seg__btn" data-screen="1280x800" aria-pressed="true">Desktop</button>
+            <button type="button" class="seg__btn" data-screen="820x1100" aria-pressed="false">Tablet</button>
+            <button type="button" class="seg__btn" data-screen="390x780" aria-pressed="false">Phone</button>
+          </div>
+          <label class="select">Mood
+            <select data-mood>
+              {Object.keys(moods).map((m) => <option value={m} selected={m === 'calm'}>{cap(m)}{m === 'calm' ? ' (default)' : ''}</option>)}
+            </select>
+          </label>
+          <a class="live__open" data-open href={v0.page}>Open alone ↗</a>
+        </div>
+      </div>
+      <p class="live__note" data-note hidden={!v0.note}>{v0.note}</p>
+      <div class="live__stage" data-stage><div class="live__frame" data-frame><iframe title={`${c.name}, raw`} data-iframe></iframe></div></div>
+    </div>
+  </section>
+
+  {many && (
+    <section class="block" aria-labelledby="vars-h">
+      <div class="block__head"><h2 id="vars-h">Variants</h2><p>At 1280 px wide, motion finished. Select one to preview it.</p></div>
+      <ul class="shots">
+        {c.variants.map((v, k) => (
+          <li>
+            <button type="button" class="shot" data-pick={k} aria-label={`Preview ${v.label}`}>
+              <img src={u(`shots/${v.file}`)} alt={`${c.name}, ${v.label}`} loading="lazy" width={v.w} height={v.h} />
+            </button>
+            <p class="shot__cap"><b>{v.label}</b>{v.note && <span> · {v.note}</span>}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="block" aria-labelledby="code-h">
+    <div class="block__head"><h2 id="code-h">Props</h2><p><a href={`${repoUrl}/blob/main/skills/site-builder/template/src/components/${c.file}`}><code>template/src/components/{c.file}</code></a></p></div>
+    {c.notes && <p class="notes">{c.notes}</p>}
+    {c.props ? <pre class="code"><code>{c.props}</code></pre> : <p class="muted">No props.</p>}
+  </section>
+
+  {Guidance && (
+    <section class="block" aria-labelledby="guide-h">
+      <div class="block__head"><h2 id="guide-h">Guidance from the skill</h2><p><a href={`${repoUrl}/blob/main/${c.docPath}`}><code>{c.docPath?.replace('skills/site-builder/', '')}</code></a> · the rules Claude follows when it uses this.</p></div>
+      <div class="prose"><Guidance /></div>
+    </section>
+  )}
+
+  {c.instances.length > 0 && (
+    <details class="block examples">
+      <summary><h2>On the example sites</h2><span>{c.instances.length} {c.instances.length === 1 ? 'place' : 'places'}, with real content and each site’s own styling</span></summary>
+      <ul class="shots">
+        {c.instances.map((i) => (
+          <li>
+            <a class="shot" href={u(`sites/${i.site}/index.html`)}><img src={u(`shots/${i.file}`)} alt={i.label || `${c.name} on ${i.siteName}`} loading="lazy" width={i.w} height={i.h} /></a>
+            <p class="shot__cap"><b>{i.siteName}</b> <span>{dials(siteById[i.site])}</span>{i.section && <span> · inside {i.section.replace(/-/g, ' ')}</span>}</p>
+            {i.usage && <details class="usage"><summary>Code</summary><pre class="code"><code>{i.usage}</code></pre></details>}
+          </li>
+        ))}
+      </ul>
+    </details>
+  )}
+
+  <nav class="pager" aria-label="More components">
+    {prev ? <a href={u(`c/${prev.id}/`)}><small>Previous</small>{prev.name}</a> : <span></span>}
+    {next && <a class="pager__next" href={u(`c/${next.id}/`)}><small>Next</small>{next.name}</a>}
+  </nav>
+</Gallery>
+
+<script>
+  // Preview: the raw page in an iframe, scaled to fit, with the chosen mood swapped in.
+  const live = document.querySelector<HTMLElement>('[data-live]');
+  if (live) {
+    const cfg = JSON.parse(live.dataset.live!);
+    const iframe = live.querySelector<HTMLIFrameElement>('[data-iframe]')!;
+    const frame = live.querySelector<HTMLElement>('[data-frame]')!;
+    const stage = live.querySelector<HTMLElement>('[data-stage]')!;
+    const open = live.querySelector<HTMLAnchorElement>('[data-open]')!;
+    const note = live.querySelector<HTMLElement>('[data-note]')!;
+    const moodSel = live.querySelector<HTMLSelectElement>('[data-mood]')!;
+    let pick = 0, w = 1280, h = 800, contentH = 0;
+
+    function applyMood() {
+      const doc = iframe.contentDocument; if (!doc?.head) return;
+      doc.getElementById('gallery-mood')?.remove();
+      const s = doc.createElement('style'); s.id = 'gallery-mood'; s.textContent = cfg.moods[moodSel.value];
+      doc.head.append(s);
+      doc.documentElement.dataset.mood = moodSel.value;
+    }
+    function size() {
+      const scale = Math.min(1, stage.clientWidth / w);
+      const height = Math.min(contentH || h, h);
+      Object.assign(iframe.style, { width: `${w}px`, height: `${height}px`, transform: `scale(${scale})` });
+      Object.assign(frame.style, { width: `${w * scale}px`, height: `${height * scale}px` });
+    }
+    function load() {
+      contentH = 0;
+      iframe.src = cfg.variants[pick].page;
+      open.href = cfg.variants[pick].page;
+      note.textContent = cfg.variants[pick].note;
+      note.hidden = !cfg.variants[pick].note;
+      size();
+    }
+    iframe.addEventListener('load', () => {
+      applyMood();
+      requestAnimationFrame(() => { contentH = Math.ceil(iframe.contentDocument!.documentElement.scrollHeight); size(); });
+    });
+    for (const b of document.querySelectorAll<HTMLButtonElement>('[data-pick]')) {
+      b.addEventListener('click', () => {
+        pick = Number(b.dataset.pick);
+        for (const x of live.querySelectorAll<HTMLElement>('[data-pick]')) x.setAttribute('aria-pressed', String(x.dataset.pick === b.dataset.pick));
+        load();
+        if (b.classList.contains('shot')) live.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    for (const b of live.querySelectorAll<HTMLButtonElement>('[data-screen]')) {
+      b.addEventListener('click', () => {
+        [w, h] = b.dataset.screen!.split('x').map(Number);
+        for (const x of live.querySelectorAll('[data-screen]')) x.setAttribute('aria-pressed', String(x === b));
+        load();
+      });
+    }
+    moodSel.addEventListener('change', applyMood);
+    new ResizeObserver(size).observe(stage);
+    load();
+  }
+</script>

@@ -1,0 +1,44 @@
+---
+// Placeholder product UI. Grey bars stand for the real screen the skill builds for each product.
+import MockFrame from '@t/components/mock/MockFrame.astro';
+import MockZoom from '@t/components/mock/MockZoom.astro';
+import Skel from '@t/components/mock/Skel.astro';
+interface Props { kind?: 'screen' | 'panel' | 'zoom' | 'tile'; label?: string }
+const { kind = 'panel', label = 'Placeholder for a product screen' } = Astro.props;
+const card = (w: string) => w;
+---
+{kind === 'screen' && (
+  <MockFrame label={label} sidebar app="Product" workspace="Workspace name" user={{ name: 'Person name', role: 'Role' }}
+    nav={[{ label: 'Home', icon: 'home' }, { label: 'My work', icon: 'check2', count: 4 }, { label: 'Inbox', icon: 'inbox', count: 2 }, { label: 'Reports', icon: 'chart' }]}
+    group={{ title: 'Projects', items: ['Project one', 'Project two', 'Project three'], active: 0 }}>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px"><strong style="font-size:14px">Screen title</strong><span style="display:flex;gap:6px"><span class="mock-chip">View</span><span class="mock-chip">View</span></span></div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-height:340px;align-items:start">
+      {['Column', 'Column', 'Column'].map((c, i) => (
+        <div style="display:grid;gap:8px;align-content:start;background:var(--mock-chrome);border-radius:var(--radius-sm);padding:8px">
+          <span style="font-size:11.5px;font-weight:600;color:var(--mock-muted)">{c} {i + 1}</span>
+          {[0, 1, 2, i % 2].map((n) => <div class="mock-card" style="display:grid;gap:7px"><Skel w={['80%', '62%', '70%'][n]} /><Skel w="40%" /></div>)}
+        </div>
+      ))}
+    </div>
+  </MockFrame>
+)}
+{kind === 'panel' && (
+  <MockFrame label={label}>
+    <div style="display:grid;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><Skel w="38%" lg /><span class="mock-chip">Status</span></div>
+      {[0, 1, 2].map((i) => <div class="mock-card" style="display:flex;gap:12px;align-items:center"><span style="width:26px;height:26px;border-radius:50%;background:var(--mock-skel);flex:none"></span><div style="display:grid;gap:7px;flex:1"><Skel w={['70%', '55%', '64%'][i]} /><Skel w="35%" /></div></div>)}
+    </div>
+  </MockFrame>
+)}
+{kind === 'zoom' && (
+  <MockZoom label={label}>
+    <div class="mock-card" style="display:grid;gap:10px;max-width:360px;margin:auto">
+      <div style="display:flex;justify-content:space-between;align-items:center"><Skel w="50%" lg /><span class="mock-chip">Label</span></div>
+      <Skel w="90%" /><Skel w="72%" />
+      <div style="display:flex;gap:8px;margin-top:4px"><span class="mock-chip">Action</span><span class="mock-chip">Action</span></div>
+    </div>
+  </MockZoom>
+)}
+{kind === 'tile' && (
+  <div class="mock mock-zoom" role="img" aria-label={label}><div aria-hidden="true" style="display:grid;gap:8px"><div class="mock-card" style="display:grid;gap:7px"><Skel w="70%" /><Skel w="45%" /></div><div class="mock-card" style="display:grid;gap:7px"><Skel w="58%" /><Skel w="40%" /></div></div></div>
+)}

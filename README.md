@@ -3,6 +3,9 @@
 A Claude Code plugin that builds conversion-focused SaaS landing pages from a research-backed
 pattern library.
 
+**[Component gallery →](https://diontu.github.io/site-builder/)** Every component and variant in its raw form
+(template code, default styling, placeholder text), with live previews, props and the skill's rules for each.
+
 - **Every section has a job**: Explain, Trust, Act or Orient. A section with none doesn't ship.
 - **Three dials** (`references/dials.md`): page family (classic, product-led, scroll story),
   mood (calm, warm, energetic, bold, precise) and an opt-in impact level (standard, expressive,
@@ -63,6 +66,7 @@ examples/
   clipdeck/           self-serve: product-led, energetic, expressive (fictional)
   tracewell/          self-serve + sales: classic, bold, standard (fictional)
   keyline/            sales-led: scroll story, precise, showcase (fictional)
+gallery/              the component gallery (GitHub Pages); raw/ renders each component with placeholder content
 tests/                lint fixtures: python3 tests/run_tests.py
 research/             the raw research notes the patterns were written from
 ```
@@ -72,6 +76,17 @@ research/             the raw research notes the patterns were written from
 ```
 cd examples/planly && npm install && npm run dev
 ```
+
+## Build the gallery
+
+```
+cd examples/planly && npm install && cd ../..
+for d in examples/*/ gallery/raw/ gallery/; do [ -e "$d/node_modules" ] || ln -s "$PWD/examples/planly/node_modules" "$d/node_modules"; done
+cd gallery && node scripts/build.mjs && npx astro preview
+```
+
+It builds the raw component pages and the examples, screenshots every component with Playwright,
+then builds the site into `gallery/dist`. The `gallery` workflow does the same on every push to main.
 
 ## License
 

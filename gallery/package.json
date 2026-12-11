@@ -1,0 +1,17 @@
+{
+  "name": "site-builder-gallery",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "shots": "node scripts/build.mjs --no-site",
+    "build": "node scripts/build.mjs",
+    "dev": "astro dev",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}
